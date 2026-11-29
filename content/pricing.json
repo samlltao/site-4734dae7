@@ -8,13 +8,6 @@
       "label": "免费制作图纸",
       "href": "/",
       "primary": false
-    },
-    {
-      "label": "获取增强打印套件",
-      "href": "/",
-      "primary": true,
-      "action": "checkout",
-      "product": "enhanced-project"
     }
   ],
   "sections": [
