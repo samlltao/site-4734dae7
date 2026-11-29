@@ -4,8 +4,9 @@ import type { SiteConfig } from '../../lib/site-config';
 import { uiStringsFor } from '../../lib/ui-strings';
 
 type HeaderProps = { config: SiteConfig; currentPath?: string };
-export function SiteHeader({ config }: HeaderProps) {
-  const pathname = usePathname() || '/';
+export function SiteHeader({ config, currentPath }: HeaderProps) {
+  const routePath = usePathname();
+  const pathname = currentPath ?? routePath ?? '/';
   const ui = uiStringsFor(config.language);
   const links = config.nav.filter(link => link.href !== '/');
   const contact = (config.footerGroups ?? []).flatMap(group => group.links).find(link => link.href === '/contact/');

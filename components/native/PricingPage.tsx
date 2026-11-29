@@ -15,8 +15,8 @@ export default function PricingPage({route, content, config}: NativeRouteProps) 
         <Section section={section}/>
         {content.ctas.filter(cta => index === 0 ? cta.href === '/' : cta.href !== '/').map(cta => {
           const checkout = cta.action === 'checkout' || cta.href.startsWith('/api/pay/checkout');
-          if (checkout && !config.publicSalesAllowed) return <span className="availability" key={cta.href}>{ui.salesPaused}</span>;
-          return <a className={index === 0 ? 'button button-primary' : 'button button-secondary'} key={cta.href} href={cta.href} data-shipsite-checkout={checkout ? '' : undefined} data-product={checkout ? cta.product ?? new URL(cta.href, 'https://local.invalid').searchParams.get('plan') : undefined}>{cta.label}</a>;
+          if (checkout) return <span className="availability" key={cta.href}>{ui.salesPaused}</span>;
+          return <a className={index === 0 ? 'button button-primary' : 'button button-secondary'} key={cta.href} href={cta.href}>{cta.label}</a>;
         })}
       </article>)}
     </div>
