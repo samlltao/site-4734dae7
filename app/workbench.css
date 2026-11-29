@@ -112,10 +112,10 @@ figcaption { margin-block-start: 8px; color: var(--muted); }
 .price-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .price-option { display: grid; align-content: start; justify-items: start; gap: 12px; padding: clamp(16px, 3vw, 32px); border-radius: var(--panel-radius); background: var(--surface); }
 .price-option:nth-child(2) { background: var(--secondary); }
-.price-option h2 { font: 650 var(--size-section)/1.2 var(--body); }
+.price-option h3 { font: 650 var(--size-section)/1.2 var(--body); }
 .price-option strong { font-variant-numeric: tabular-nums; }
 .price-option ul { padding-inline-start: 1.2em; }
-.availability { color: var(--muted); }
+.availability { font-weight: 600; }
 .pricing-detail { margin-block-start: var(--space-section); }
 .table-frame { overflow-x: auto; max-width: 100%; border-radius: var(--radius); background: var(--surface); }
 .table-frame th { background: var(--quiet-fill); font-weight: 650; }
@@ -168,10 +168,10 @@ main :is(p, li) a:not([class]), .text-action { text-decoration: underline; text-
 .refund-page .lead { color: var(--text, #142a27); }
 :is(a, button).button:not(.button-outline):not(.button-secondary),
 :is(a, button).primary-button, :is(a, button).button-primary,
-[data-shipsite-checkout], [data-shipsite-contact] button[type="submit"] { background-color: #005b4e; color: #fff; }
+[data-shipsite-contact] button[type="submit"] { background-color: #005b4e; color: #fff; }
 :is(a, button).button:not(.button-outline):not(.button-secondary):hover,
 :is(a, button).primary-button:hover, :is(a, button).button-primary:hover,
-[data-shipsite-checkout]:hover, [data-shipsite-contact] button[type="submit"]:hover { background-color: #00483e; color: #fff; }
+[data-shipsite-contact] button[type="submit"]:hover { background-color: #00483e; color: #fff; }
 .policy-grid { grid-template-columns: minmax(0, 1fr); }
 .policy-grid > * { width: 100%; max-width: var(--measure); margin-inline: auto; min-width: 0; }
 .policy-grid .policy-index { position: static; }

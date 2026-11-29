@@ -1,7 +1,7 @@
 import BeadTool from './BeadTool';
 import { uiStringsFor } from '../../lib/ui-strings';
 import { SiteHeader, SiteFooter } from '../site/SiteChrome';
-import { Figure, Section, Questions } from './PageParts';
+import { Figure, Section, Questions, Text } from './PageParts';
 import type { NativeRouteProps } from './registry';
 
 export function HomePage({ route, content, config }: NativeRouteProps) {
@@ -13,7 +13,7 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
         <div className="site-container">
           <div className="home-intro">
             <h1>{content.h1}</h1>
-            <p className="lead">{content.heroText}</p>
+            <p className="lead"><Text value={content.heroText} /></p>
           </div>
           <BeadTool ui={ui} />
         </div>
