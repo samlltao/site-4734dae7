@@ -1,0 +1,16 @@
+{
+  "name": "拼豆图纸生成",
+  "short_name": "拼豆图纸生成",
+  "description": "用自己的图片生成拼豆图纸，匹配色号、核对用量、校准格距并按拼板分板打印。免费在浏览器完成，不上传原图。",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f3f8f6",
+  "theme_color": "#f3f8f6",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

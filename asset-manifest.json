@@ -1,0 +1,12 @@
+{
+  "available": [
+    "/images/bead-groups.png",
+    "/images/board-handoff.png",
+    "/images/board-registration.png",
+    "/images/crop-margins.png",
+    "/images/cross-axis.png",
+    "/images/report-cell.png",
+    "/images/vision-manifest.json"
+  ],
+  "missing": []
+}

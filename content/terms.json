@@ -1,0 +1,37 @@
+{
+  "title": "拼豆图纸生成｜使用条款",
+  "description": "了解拼豆图纸生成的图片使用要求，以及使用图纸制作实物前需要核对的事项。",
+  "h1": "使用条款",
+  "heroText": "这些条款适用于使用拼豆图纸生成制作和导出图纸。",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "permitted-use",
+      "title": "图片使用",
+      "body": "请仅使用你有权处理的图片，不得用本站制作或传播违法、侵权内容，也不得干扰网站运行。"
+    },
+    {
+      "id": "pattern-use",
+      "title": "制作前核对",
+      "body": "动手前，请确认图纸适合手头的拼板尺寸，并对照手头的豆子核对实物色差。图纸是制作参考，不是对成品的保证。"
+    },
+    {
+      "id": "site-operator",
+      "title": "网站运营",
+      "body": "拼豆图纸生成是由网站负责人运营的独立网站，与拼豆材料品牌无隶属关系。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "使用条款",
+    "author": {
+      "@type": "Organization",
+      "name": "拼豆图纸生成"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "拼豆图纸生成"
+    }
+  }
+}

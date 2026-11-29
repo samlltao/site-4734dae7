@@ -1,0 +1,38 @@
+{
+  "title": "拼豆图纸生成｜图片与隐私说明",
+  "description": "了解在拼豆图纸生成选用图片前如何保护个人信息，以及如何提出隐私或删除请求。",
+  "h1": "图片与隐私",
+  "heroText": "本页适用于制作图纸时选用的图片，以及通过联系表单主动提供的信息。",
+  "ctas": [
+    {
+      "label": "返回制作图纸",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "before-using-an-image",
+      "title": "选图前检查",
+      "body": "如果照片角落有住址、证件号码或不想公开的人脸，先在自己的设备上裁切或遮盖，再选用处理过的版本。"
+    },
+    {
+      "id": "privacy-requests",
+      "title": "隐私请求",
+      "body": "如需询问图片如何处理，或请求删除你提供的信息，请通过[联系表单](/contact/)留言。说明使用日期、相关页面及要查询或删除的内容，不必重新附上原图。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "图片与隐私",
+    "author": {
+      "@type": "Organization",
+      "name": "拼豆图纸生成"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "拼豆图纸生成"
+    }
+  }
+}

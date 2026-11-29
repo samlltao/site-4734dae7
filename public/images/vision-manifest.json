@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-29T20:21:19.222Z",
+  "assets": {
+    "/images/bead-groups.png": {
+      "path": "/images/bead-groups.png",
+      "width": 1880,
+      "height": 1254,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Hands hold a thin cord over a wooden table with loose pastel beads, star-shaped beads, and strands with letter beads.",
+      "subjectTags": [
+        "beads",
+        "beading",
+        "letter-beads",
+        "cord",
+        "crafts"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 91,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T20:21:19.222Z",
+      "sourceEtag": "076730da4a1c7252da4a18b6d602e374"
+    },
+    "/images/board-handoff.png": {
+      "path": "/images/board-handoff.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Two seated people thread beads on a beige rug, with a bowl of assorted beads and two partly completed bead strands nearby.",
+      "subjectTags": [
+        "people",
+        "beads",
+        "crafting",
+        "jewelry",
+        "rug"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T20:21:19.222Z",
+      "sourceEtag": "4926cfce86303d94e0ddf97dce1e10d6"
+    },
+    "/images/board-registration.png": {
+      "path": "/images/board-registration.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A person holds a soldering iron at a white worktable with a magnifier, a small circuit board, LEDs, and loose wires.",
+      "subjectTags": [
+        "soldering",
+        "electronics",
+        "workbench",
+        "circuit-board",
+        "leds"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 93,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T20:21:19.222Z",
+      "sourceEtag": "83b45707c3a9aa286bf1737f9ba1764e"
+    },
+    "/images/crop-margins.png": {
+      "path": "/images/crop-margins.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A hand rests on a white-bordered cactus print among overlapping photos of leaves, flowers, and buildings on a wooden surface.",
+      "subjectTags": [
+        "photo-prints",
+        "white-borders",
+        "cactus",
+        "plants",
+        "wood"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 87,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T20:21:19.222Z",
+      "sourceEtag": "9c0503eb608df06ecc55af3d0c4a7d3d"
+    },
+    "/images/cross-axis.png": {
+      "path": "/images/cross-axis.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A hand marks a wooden plank with a pencil beside a yellow tape measure stretched along the plank.",
+      "subjectTags": [
+        "woodworking",
+        "measuring",
+        "tape-measure",
+        "pencil",
+        "wood"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 94,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T20:21:19.222Z",
+      "sourceEtag": "35e1b295bee5ee9ca99da036317fcf05"
+    },
+    "/images/report-cell.png": {
+      "path": "/images/report-cell.png",
+      "width": 731,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A pale hand with one finger raised, isolated against a plain dark background.",
+      "subjectTags": [
+        "hand",
+        "finger",
+        "gesture",
+        "isolated"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "entity-icon",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T20:21:19.222Z",
+      "sourceEtag": "8701884b27d30f3e0b0d1a4f97675ea4"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-11-29T20:21:19.222Z"
+  }
+}

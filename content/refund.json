@@ -1,0 +1,32 @@
+{
+  "title": "拼豆图纸生成｜退款说明",
+  "description": "了解如何为拼豆图纸生成的增强打印套件提出退款申请，以及申请时需要提供哪些订单信息。",
+  "h1": "退款说明",
+  "heroText": "已支付增强打印套件费用的访客，可以就该笔购买提出退款申请。",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "purchase-to-identify",
+      "title": "核对购买项目",
+      "body": "不确定购买的是哪项服务？请对照[增强打印套件的价格和适用范围](/pricing/)。"
+    },
+    {
+      "id": "request-details",
+      "title": "提交申请",
+      "body": "请在[联系表单](/contact/)留言，写明购买日期和退款原因；如有订单编号，可一并附上。请勿发送密码或完整银行卡号。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "退款说明",
+    "author": {
+      "@type": "Organization",
+      "name": "拼豆图纸生成"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "拼豆图纸生成"
+    }
+  }
+}
