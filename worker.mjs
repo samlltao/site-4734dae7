@@ -19,6 +19,44 @@ export function httpsRedirectStatus(method) { return method === 'GET' || method 
 export function permanentRedirectStatus(status) { return status === 307 ? 308 : status; }
 export function cacheControlFor(pathname, status) { return (status === 200 || status === 304) && (pathname.startsWith('/_next/static/') || pathname.startsWith('/__shipsite/static/')) ? 'public, max-age=31536000, immutable' : null; }
 
+const eventNamePattern = /^[a-z][a-z0-9_]{1,39}$/;
+const eventHits = new Map();
+function visitorKey(request) {
+  return request.headers.get('x-shipsite-qa-visit') || request.headers.get('cf-connecting-ip') || 'anonymous';
+}
+function rateLimited(key) {
+  const now = Date.now();
+  const hits = (eventHits.get(key) || []).filter((at) => now - at < 60000);
+  if (hits.length >= 60) { eventHits.set(key, hits); return true; }
+  hits.push(now); eventHits.set(key, hits);
+  if (eventHits.size > 5000) eventHits.clear();
+  return false;
+}
+async function recordEvent(request, env) {
+  if (rateLimited(visitorKey(request))) return json({ error: 'rate_limited', message: '请求过于频繁，请稍后再试。' }, 429);
+  const data = await body(request);
+  const name = String(data.name || '');
+  const pagePath = String(data.path || '/').slice(0, 300);
+  if (!eventNamePattern.test(name)) return json({ error: 'invalid_request', message: '无效的事件名称。' }, 400);
+  if (!pagePath.startsWith('/')) return json({ error: 'invalid_request', message: '无效的页面路径。' }, 400);
+  const source = data.props && typeof data.props === 'object' && !Array.isArray(data.props) ? data.props : {};
+  const props = {};
+  for (const [key, value] of Object.entries(source).slice(0, 12)) {
+    const cleanKey = String(key).slice(0, 40);
+    if (typeof value === 'string') props[cleanKey] = value.slice(0, 120);
+    else if (typeof value === 'number' || typeof value === 'boolean') props[cleanKey] = value;
+  }
+  const encoded = JSON.stringify(props);
+  if (encoded.length > 2000) return json({ error: 'invalid_request', message: '事件内容过大。' }, 400);
+  if (!env.DB) return missing();
+  try {
+    await env.DB.prepare('INSERT INTO shipsite_events (id,name,path,props,occurred_at) VALUES (?,?,?,?,?)')
+      .bind('evt_' + id().replace(/-/g, '').slice(0, 16), name, pagePath, encoded, new Date().toISOString()).run();
+    if (Math.random() < 0.02) await env.DB.prepare('DELETE FROM shipsite_events WHERE occurred_at < ?').bind(new Date(Date.now() - 90 * 86400000).toISOString()).run();
+  } catch { /* analytics must never break the page */ }
+  return json({ ok: true }, 202);
+}
+
 const json = (data, status = 200, headers = {}) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', ...headers } });
 const id = () => crypto.randomUUID();
 async function body(request) { try { return await request.json(); } catch { return {}; } }
@@ -33,6 +71,7 @@ async function api(request, env, url) {
     await env.DB.prepare('INSERT INTO shipsite_contact_messages (id,created_at,email,name,message,order_ref) VALUES (?,?,?,?,?,?)').bind(id(), new Date().toISOString(), email, String(data.name || '').slice(0, 100), message, String(data.orderRef || '')).run();
     return json({ ok: true, message: '留言已保存，我们会通过邮箱回复。' });
   }
+  if (path === '/api/_site/events' && request.method === 'POST') return recordEvent(request, env);
   if (path === '/api/pay/plan' && request.method === 'GET') return json(planResponse());
   if (path === '/api/auth/me' && request.method === 'GET') return json({ authenticated: false, user: null });
   if (path === '/api/auth/google/start' || path === '/api/auth/google/callback') return missing();
