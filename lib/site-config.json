@@ -6,483 +6,266 @@
   "language": "zh",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "拼豆图纸生成｜免费在线制作可打印图纸",
-    "description": "用拼豆图纸生成免费把自己的照片做成拼豆纸样。核对色号和用量，量过实物板再分板打印，原图不上传。",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "拼豆图纸生成",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "f717f716874b8835bcc30c8b514a0abb53dd5647b5daf3aa3e9a57d44c551297",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:0a59abe8c24466a063b44a3c72ef537ebfafde674333fc4c4787df9a870c2eb4",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-29"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "拼豆图纸生成｜拼豆图纸打印套件价格",
-    "description": "拼豆图纸打印套件价格与权益对照。自己照图做，或把板位和材料交给同伴，各选所需。",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "打印套件价格",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "d698130f5953c81c520deea25c25beefec6439bef34538bc81833fdeb03c799b",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:1de86c3a229d5339a5953cafe8aaf42c8d95edfd00d5326602f98f30057f6be3",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-29"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "拼豆图纸生成｜图片与隐私说明",
-    "description": "了解在拼豆图纸生成选用图片前如何保护个人信息，以及如何提出隐私或删除请求。",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "图片与隐私",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "87c9ccf22d03034d49fa35d124d23d8bc4eb3fb7edc6e1ae262e9782bd8e41d3",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:d3027e38c7a1866a5296c044979bb375b0246068719b66e20f389f4d6583d438",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-29"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "拼豆图纸生成｜联系我们",
-    "description": "联系拼豆图纸生成：反馈图纸结果、建议功能、询问增强打印套件，或提出隐私与删除请求。",
-    "index": false,
-    "canonical": "/https://site.example/contact/",
-    "navLabel": "拼豆图纸生成｜联系我们",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "1f3bacf2476abe9f2e82850ecac602e17163f0c62ebe06e12c77cebb152b2753",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:d00ba33fa0c9ff4c934da53e118139b822af8124e2a909ac32a580d2fbf60242",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-29"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "拼豆图纸生成｜使用条款",
-    "description": "了解拼豆图纸生成的图片使用要求，以及使用图纸制作实物前需要核对的事项。",
-    "index": false,
-    "canonical": "/https://site.example/terms/",
-    "navLabel": "拼豆图纸生成｜使用条款",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "8daff82e35669dedd7f400764acde50a1040552921d7ef237c430c6ffc6aefb5",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:2bb3db5ac1aede8f0829ead9a5f582305257557462d0957ee755b1151b310e83",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-29"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "拼豆图纸生成｜退款说明",
-    "description": "了解如何为拼豆图纸生成的增强打印套件提出退款申请，以及申请时需要提供哪些订单信息。",
-    "index": false,
-    "canonical": "/https://site.example/refund/",
-    "navLabel": "拼豆图纸生成｜退款说明",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "a3128277ca0524fcc7f3334d909b2740f98ba474a8ab07cea64d318303a6058b",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:ca0e10f25791ea0e29aa018caef2aefe5de473752a2840bb0f73d5096a5366d7",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-29"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "拼豆图纸生成｜免费在线制作可打印图纸",
+      "description": "用拼豆图纸生成免费把自己的照片做成拼豆纸样。核对色号和用量，量过实物板再分板打印，原图不上传。",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "拼豆图纸生成",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "f717f716874b8835bcc30c8b514a0abb53dd5647b5daf3aa3e9a57d44c551297",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:0a59abe8c24466a063b44a3c72ef537ebfafde674333fc4c4787df9a870c2eb4",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "拼豆图纸生成｜拼豆图纸打印套件价格",
+      "description": "拼豆图纸打印套件价格与权益对照。自己照图做，或把板位和材料交给同伴，各选所需。",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "打印套件价格",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "d698130f5953c81c520deea25c25beefec6439bef34538bc81833fdeb03c799b",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:1de86c3a229d5339a5953cafe8aaf42c8d95edfd00d5326602f98f30057f6be3",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "拼豆图纸生成｜图片与隐私说明",
+      "description": "了解在拼豆图纸生成选用图片前如何保护个人信息，以及如何提出隐私或删除请求。",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "图片与隐私",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "87c9ccf22d03034d49fa35d124d23d8bc4eb3fb7edc6e1ae262e9782bd8e41d3",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:d3027e38c7a1866a5296c044979bb375b0246068719b66e20f389f4d6583d438",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "拼豆图纸生成｜联系我们",
+      "description": "联系拼豆图纸生成：反馈图纸结果、建议功能、询问增强打印套件，或提出隐私与删除请求。",
+      "index": false,
+      "canonical": "/https://site.example/contact/",
+      "navLabel": "拼豆图纸生成｜联系我们",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1f3bacf2476abe9f2e82850ecac602e17163f0c62ebe06e12c77cebb152b2753",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:d00ba33fa0c9ff4c934da53e118139b822af8124e2a909ac32a580d2fbf60242",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "拼豆图纸生成｜使用条款",
+      "description": "了解拼豆图纸生成的图片使用要求，以及使用图纸制作实物前需要核对的事项。",
+      "index": false,
+      "canonical": "/https://site.example/terms/",
+      "navLabel": "拼豆图纸生成｜使用条款",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "8daff82e35669dedd7f400764acde50a1040552921d7ef237c430c6ffc6aefb5",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:2bb3db5ac1aede8f0829ead9a5f582305257557462d0957ee755b1151b310e83",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "拼豆图纸生成｜退款说明",
+      "description": "了解如何为拼豆图纸生成的增强打印套件提出退款申请，以及申请时需要提供哪些订单信息。",
+      "index": false,
+      "canonical": "/https://site.example/refund/",
+      "navLabel": "拼豆图纸生成｜退款说明",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "a3128277ca0524fcc7f3334d909b2740f98ba474a8ab07cea64d318303a6058b",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:ca0e10f25791ea0e29aa018caef2aefe5de473752a2840bb0f73d5096a5366d7",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    }
+  ],
   "nav": [
-  {
-    "label": "拼豆图纸生成",
-    "href": "/"
-  },
-  {
-    "label": "打印套件价格",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "拼豆图纸生成",
+      "href": "/"
+    },
+    {
+      "label": "打印套件价格",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#f3f8f6",
-  "surface": "#ffffff",
-  "text": "#142a27",
-  "accent": "#005b4e",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "实体拼板对应的单工作台与分阶段阅读",
-  "navigationModel": "左标记、集中价格与联系、内页最右回工具；底栏全路由",
-  "heroComposition": "青绿场上标题在左上；一个白色工作台内选图到编辑",
-  "radiusFamily": "控件8，工作台16，无胶囊",
-  "buttonGeometry": "平填或两像素边线，至少44像素高",
-  "surfaceTreatment": "色差承托，无阴影，无渐变",
-  "backgroundTexture": "无",
-  "dataDisplay": "按色号的文本与颗数对齐，网格标板号，分板顺序可读",
-  "iconLanguage": "直角接缝与豆孔，不用彩色小贴片",
-  "sectionSequence": [],
-  "density": "comfortable",
-  "motion": "responsive",
-  "motionMotifs": [
-    "真实进度连续更新",
-    "图纸首次进入时轻移4像素并淡入"
-  ],
-  "typeScale": 1.35,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 72,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#f3f8f6",
     "surface": "#ffffff",
     "text": "#142a27",
     "accent": "#005b4e",
-    "secondary": "#a9dfd2",
-    "gradient": {
-      "angle": 195,
-      "from": "#d6e5e2",
-      "to": "#aac9c4"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "实体拼板对应的单工作台与分阶段阅读",
+    "navigationModel": "左标记、集中价格与联系、内页最右回工具；底栏全路由",
+    "heroComposition": "青绿场上标题在左上；一个白色工作台内选图到编辑",
+    "radiusFamily": "控件8，工作台16，无胶囊",
+    "buttonGeometry": "平填或两像素边线，至少44像素高",
+    "surfaceTreatment": "色差承托，无阴影，无渐变",
+    "backgroundTexture": "无",
+    "dataDisplay": "按色号的文本与颗数对齐，网格标板号，分板顺序可读",
+    "iconLanguage": "直角接缝与豆孔，不用彩色小贴片",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "responsive",
+    "motionMotifs": [
+      "真实进度连续更新",
+      "图纸首次进入时轻移4像素并淡入"
+    ],
+    "typeScale": 1.35,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#f3f8f6",
+      "surface": "#ffffff",
+      "text": "#142a27",
+      "accent": "#005b4e",
+      "secondary": "#a9dfd2",
+      "gradient": {
+        "angle": 195,
+        "from": "#d6e5e2",
+        "to": "#aac9c4"
+      },
+      "font": "'Noto Sans SC', sans-serif",
+      "headingFont": "'ZCOOL XiaoWei', serif"
     },
-    "font": "'Noto Sans SC', sans-serif",
-    "headingFont": "'ZCOOL XiaoWei', serif"
-  },
-  "variantDefaults": {
-    "tool": "横纵接缝与板号直接取自当前格图；试印尺和基础分板采用同一纸型，按格线拆页时在同一板号下表明每一页的行列范围。",
-    "faq": "同一问答字阶与固定阅读间距，保留原问答"
-  },
-  "aestheticDirection": "青板对缝",
-  "customDialect": {
-    "space": {
-      "related": 0.9,
-      "group": 1,
-      "section": 1.1
+    "variantDefaults": {
+      "tool": "横纵接缝与板号直接取自当前格图；试印尺和基础分板采用同一纸型，按格线拆页时在同一板号下表明每一页的行列范围。",
+      "faq": "同一问答字阶与固定阅读间距，保留原问答"
     },
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.85,
-      "distance": 0.7,
-      "ease": "ease-out"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "把自己的图片做成纸样",
-    "lede": "把自己的图片做成可备料、校准和分板的拼豆图纸。"
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "青板对缝",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1,
+        "section": 1.1
       },
-      {
-        "type": "group",
-        "variant": "青绿实色工具场",
-        "children": [
-          {
-            "type": "hero",
-            "variant": "宽标题与一句导语",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "同一工作台左侧选图和必要设置，右侧实际网格；未选图时大选框与非交互板位图示相邻，不挂结果槽",
-            "capability": "bead-pattern"
-          }
-        ]
-      },
-      {
-        "type": "group",
-        "source": "input-and-edit",
-        "children": [
-          {
-            "type": "steps",
-            "source": "input-and-edit"
-          },
-          {
-            "type": "media",
-            "source": "input-and-edit"
-          }
-        ]
-      },
-      {
-        "type": "group",
-        "source": "palette-and-count",
-        "children": [
-          {
-            "type": "steps",
-            "source": "palette-and-count"
-          },
-          {
-            "type": "media",
-            "source": "palette-and-count"
-          }
-        ]
-      },
-      {
-        "type": "group",
-        "source": "calibrate-and-print",
-        "children": [
-          {
-            "type": "steps",
-            "source": "calibrate-and-print"
-          },
-          {
-            "type": "media",
-            "source": "calibrate-and-print"
-          }
-        ]
-      },
-      {
-        "type": "faq"
-      },
-      {
-        "type": "footer"
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.85,
+        "distance": 0.7,
+        "ease": "ease-out"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "cards",
-          "variant": "两档同重心价格对照，免费推荐，套件写明多板用途，原入口各归一档",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "source": "comparison",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "media",
-          "source": "comparison"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "把自己的图片做成纸样",
+      "lede": "把自己的图片做成可备料、校准和分板的拼豆图纸。"
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "actions",
-          "variant": "真实联系表单 data-shipsite-contact 与发送状态"
-        },
-        {
-          "type": "prose",
-          "source": "message-details"
-        },
-        {
-          "type": "media",
-          "source": "message-details"
-        },
-        {
-          "type": "prose",
-          "source": "support-scope"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "before-using-an-image"
-        },
-        {
-          "type": "prose",
-          "source": "privacy-requests"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "permitted-use"
-        },
-        {
-          "type": "prose",
-          "source": "pattern-use"
-        },
-        {
-          "type": "prose",
-          "source": "site-operator"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "purchase-to-identify"
-        },
-        {
-          "type": "prose",
-          "source": "request-details"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -555,689 +338,926 @@
         }
       ]
     }
-  }
-},
-  "capabilities": [],
-  "toolSpecs": [
-  {
-    "id": "bead-pattern",
-    "title": "拼豆制图",
-    "jtbd": "在浏览器解码与裁切一张图，以设定宽度等比建格并与选定色卡匹配，让访客修格后按当前网格计豆、用实际板的横纵量距校准，再用同一网格下载图案和带接缝的分板文件。",
-    "inputs": [
-      {
-        "id": "source",
-        "kind": "file",
-        "label": "选择图片",
-        "required": true,
-        "typical": {
-          "kind": "photo",
-          "profile": "约1200万像素、3–6 MB 的手机照片，通常为 JPEG，主体可能偏离画面中心"
-        }
-      },
-      {
-        "id": "width",
-        "kind": "number",
-        "label": "图宽（格）"
-      },
-      {
-        "id": "palette",
-        "kind": "select",
-        "label": "豆子色卡",
-        "options": [
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
           {
-            "value": "mard-221-alfonse-doudou",
-            "label": "MARD 221"
+            "type": "nav"
           },
           {
-            "value": "coco-291",
-            "label": "可可"
+            "type": "hero"
           },
           {
-            "value": "manman-278",
-            "label": "漫漫"
+            "type": "cards",
+            "variant": "两档同重心价格对照，免费推荐，套件写明多板用途，原入口各归一档",
+            "source": "plans"
           },
           {
-            "value": "panpan-289",
-            "label": "盼盼"
+            "type": "table",
+            "source": "comparison",
+            "mobilePresentation": "cards"
           },
           {
-            "value": "mixiaowo-290",
-            "label": "咪小窝"
+            "type": "media",
+            "source": "comparison"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
           }
         ]
-      },
-      {
-        "id": "crop",
-        "kind": "text",
-        "label": "裁切范围（左、上、宽、高，像素）",
-        "placeholder": "例如 12, 8, 96, 72"
-      },
-      {
-        "id": "max-colors",
-        "kind": "number",
-        "label": "最多用色"
-      },
-      {
-        "id": "zoom",
-        "kind": "number",
-        "label": "网格缩放（%）"
-      },
-      {
-        "id": "board-cols",
-        "kind": "number",
-        "label": "每板列数"
-      },
-      {
-        "id": "board-rows",
-        "kind": "number",
-        "label": "每板行数"
-      },
-      {
-        "id": "x-intervals",
-        "kind": "number",
-        "label": "横向间隔数"
-      },
-      {
-        "id": "x-distance",
-        "kind": "number",
-        "label": "实体横向跨距（毫米）"
-      },
-      {
-        "id": "y-intervals",
-        "kind": "number",
-        "label": "纵向间隔数"
-      },
-      {
-        "id": "y-distance",
-        "kind": "number",
-        "label": "实体纵向跨距（毫米）"
-      },
-      {
-        "id": "x-measured",
-        "kind": "number",
-        "label": "纸上横向实测（毫米）"
-      },
-      {
-        "id": "y-measured",
-        "kind": "number",
-        "label": "纸上纵向实测（毫米）"
-      },
-      {
-        "id": "print-width",
-        "kind": "number",
-        "label": "格图可用区宽（毫米）"
-      },
-      {
-        "id": "print-height",
-        "kind": "number",
-        "label": "格图可用区高（毫米）"
       }
-    ],
-    "output": {
-      "label": "格图、材料清单与可打印分板",
-      "description": "在本机按方向解码；动画用首帧并提示。默认全图，图宽48格，MARD 221，未另填时不限色数。拖拽裁切框和键盘编辑的裁切文本反映同一矩形，输入支持中英文逗号，左和上从0开始，宽和高为正整数，边界检查用方向修正后的像素空间。格高是图宽乘裁切高宽比四舍五入，至少一格。按源像素面积采样，颜色用透明度加权，覆盖低于一半为空；整数比例放大保留像素边缘。将有效格的标准屏幕色值换为 Lab 并按平方距离匹配选定"
     },
-    "acceptance": [
-      {
-        "id": "match-and-recount",
-        "given": {},
-        "expect": [
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
           {
-            "kind": "contains",
-            "value": "4 × 2 格"
+            "type": "nav"
           },
           {
-            "kind": "contains",
-            "value": "共 6 颗"
+            "type": "hero"
+          },
+          {
+            "type": "actions",
+            "variant": "真实联系表单 data-shipsite-contact 与发送状态"
+          },
+          {
+            "type": "prose",
+            "source": "message-details"
+          },
+          {
+            "type": "media",
+            "source": "message-details"
+          },
+          {
+            "type": "prose",
+            "source": "support-scope"
+          },
+          {
+            "type": "footer"
           }
-        ],
-        "actions": [
-          {
-            "do": "wait-for",
-            "target": "[data-tool=bead-pattern]",
-            "attr": "data-state",
-            "value": "partial",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "type",
-            "target": "#width",
-            "text": "4"
-          },
-          {
-            "do": "select",
-            "target": "#palette",
-            "value": "mard-221-alfonse-doudou"
-          },
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait-for",
-            "target": "[data-tool=bead-pattern]",
-            "attr": "data-state",
-            "value": "success",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-color=A1]",
-            "contains": "3 颗"
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-color=B7]",
-            "contains": "3 颗"
-          },
-          {
-            "do": "click",
-            "target": "[data-color=B7]"
-          },
-          {
-            "do": "click",
-            "target": "[data-cell=\"1-1\"]"
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-color=A1]",
-            "contains": "2 颗"
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-color=B7]",
-            "contains": "4 颗"
-          },
-          {
-            "do": "click",
-            "target": "[data-clear-cell]"
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-tool-output]",
-            "contains": "共 5 颗"
-          },
-          {
-            "do": "click",
-            "target": "[data-undo]"
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-color=B7]",
-            "contains": "4 颗"
-          }
-        ],
-        "files": {
-          "source": {
-            "name": "palette-grid.gif",
-            "mimeType": "image/gif",
-            "base64": "R0lGODlhBAACAPEAAPr1zT6ufAAAAP///yH5BAEAAAIALAAAAAAEAAIAAAIHBMFQBMNQBQA7"
-          }
-        }
-      },
-      {
-        "id": "crop-and-export-png",
-        "given": {},
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "3 × 2 格"
-          },
-          {
-            "kind": "contains",
-            "value": "共 4 颗"
-          }
-        ],
-        "actions": [
-          {
-            "do": "wait-for",
-            "target": "[data-tool=bead-pattern]",
-            "attr": "data-state",
-            "value": "partial",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "click",
-            "target": "[data-more]"
-          },
-          {
-            "do": "type",
-            "target": "#crop",
-            "text": "1,0,3,2"
-          },
-          {
-            "do": "click",
-            "target": "[data-apply-crop]"
-          },
-          {
-            "do": "type",
-            "target": "#width",
-            "text": "3"
-          },
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait-for",
-            "target": "[data-tool=bead-pattern]",
-            "attr": "data-state",
-            "value": "success",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-color=A1]",
-            "contains": "1 颗"
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-color=B7]",
-            "contains": "3 颗"
-          },
-          {
-            "do": "click",
-            "target": "[data-open-export]"
-          },
-          {
-            "do": "download",
-            "target": "[data-download-png]",
-            "minBytes": 64,
-            "type": "png"
-          }
-        ],
-        "files": {
-          "source": {
-            "name": "palette-grid.gif",
-            "mimeType": "image/gif",
-            "base64": "R0lGODlhBAACAPEAAPr1zT6ufAAAAP///yH5BAEAAAIALAAAAAAEAAIAAAIHBMFQBMNQBQA7"
-          }
-        }
-      },
-      {
-        "id": "calibrate-and-keep-board-ids",
-        "given": {},
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "96 × 48 格"
-          },
-          {
-            "kind": "contains",
-            "value": "共 3456 颗"
-          },
-          {
-            "kind": "contains",
-            "value": "2 块拼板"
-          }
-        ],
-        "actions": [
-          {
-            "do": "wait-for",
-            "target": "[data-tool=bead-pattern]",
-            "attr": "data-state",
-            "value": "partial",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "type",
-            "target": "#width",
-            "text": "96"
-          },
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait-for",
-            "target": "[data-tool=bead-pattern]",
-            "attr": "data-state",
-            "value": "success",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "click",
-            "target": "[data-open-export]"
-          },
-          {
-            "do": "click",
-            "target": "校准与分板"
-          },
-          {
-            "do": "type",
-            "target": "#board_cols",
-            "text": "48"
-          },
-          {
-            "do": "type",
-            "target": "#board_rows",
-            "text": "48"
-          },
-          {
-            "do": "type",
-            "target": "#x_intervals",
-            "text": "20"
-          },
-          {
-            "do": "type",
-            "target": "#x_distance",
-            "text": "100"
-          },
-          {
-            "do": "type",
-            "target": "#y_intervals",
-            "text": "20"
-          },
-          {
-            "do": "type",
-            "target": "#y_distance",
-            "text": "80"
-          },
-          {
-            "do": "download",
-            "target": "[data-download-calibration]",
-            "minBytes": 500,
-            "type": "pdf"
-          },
-          {
-            "do": "type",
-            "target": "#x_measured",
-            "text": "98"
-          },
-          {
-            "do": "type",
-            "target": "#y_measured",
-            "text": "82"
-          },
-          {
-            "do": "type",
-            "target": "#print_width",
-            "text": "180"
-          },
-          {
-            "do": "type",
-            "target": "#print_height",
-            "text": "250"
-          },
-          {
-            "do": "click",
-            "target": "[data-apply-calibration]"
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-pitch-x]",
-            "contains": "5.10 毫米"
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-pitch-y]",
-            "contains": "3.90 毫米"
-          },
-          {
-            "do": "assert-count",
-            "target": "[data-print-sheet]",
-            "min": 4,
-            "max": 4
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-print-sheet][data-board-id=\"1-1\"][data-page-index=\"2\"]",
-            "contains": "板 1-1"
-          },
-          {
-            "do": "download",
-            "target": "[data-download-boards]",
-            "minBytes": 500,
-            "type": "pdf"
-          }
-        ],
-        "files": {
-          "source": {
-            "name": "palette-grid.gif",
-            "mimeType": "image/gif",
-            "base64": "R0lGODlhBAACAPEAAPr1zT6ufAAAAP///yH5BAEAAAIALAAAAAAEAAIAAAIHBMFQBMNQBQA7"
-          }
-        }
-      },
-      {
-        "id": "corrupt-image",
-        "given": {},
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "这张图片读不出来，请重新选择原文件或换一张图片。"
-          }
-        ],
-        "actions": [
-          {
-            "do": "wait-for",
-            "target": "[data-tool=bead-pattern]",
-            "attr": "data-state",
-            "value": "error",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-tool-output]",
-            "contains": "这张图片读不出来，请重新选择原文件或换一张图片。"
-          }
-        ],
-        "files": {
-          "source": {
-            "name": "broken.png",
-            "mimeType": "image/png",
-            "base64": "iVBORw0KGgo="
-          }
-        },
-        "expectedState": "error"
-      },
-      {
-        "id": "unsupported-file",
-        "given": {},
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "请选择 JPG、PNG、WebP 或 GIF 图片。"
-          }
-        ],
-        "actions": [
-          {
-            "do": "wait-for",
-            "target": "[data-tool=bead-pattern]",
-            "attr": "data-state",
-            "value": "error",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-tool-output]",
-            "contains": "请选择 JPG、PNG、WebP 或 GIF 图片。"
-          }
-        ],
-        "files": {
-          "source": {
-            "name": "notes.txt",
-            "mimeType": "text/plain",
-            "base64": "bm90IGFuIGltYWdl"
-          }
-        },
-        "expectedState": "error"
+        ]
       }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "before-using-an-image"
+          },
+          {
+            "type": "prose",
+            "source": "privacy-requests"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "permitted-use"
+          },
+          {
+            "type": "prose",
+            "source": "pattern-use"
+          },
+          {
+            "type": "prose",
+            "source": "site-operator"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "purchase-to-identify"
+          },
+          {
+            "type": "prose",
+            "source": "request-details"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "variant": "青绿实色工具场",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "宽标题与一句导语",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "同一工作台左侧选图和必要设置，右侧实际网格；未选图时大选框与非交互板位图示相邻，不挂结果槽",
+                "capability": "bead-pattern"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "source": "input-and-edit",
+            "children": [
+              {
+                "type": "steps",
+                "source": "input-and-edit"
+              },
+              {
+                "type": "media",
+                "source": "input-and-edit"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "source": "palette-and-count",
+            "children": [
+              {
+                "type": "steps",
+                "source": "palette-and-count"
+              },
+              {
+                "type": "media",
+                "source": "palette-and-count"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "source": "calibrate-and-print",
+            "children": [
+              {
+                "type": "steps",
+                "source": "calibrate-and-print"
+              },
+              {
+                "type": "media",
+                "source": "calibrate-and-print"
+              }
+            ]
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "bead-pattern",
+      "title": "拼豆制图",
+      "jtbd": "在浏览器解码与裁切一张图，以设定宽度等比建格并与选定色卡匹配，让访客修格后按当前网格计豆、用实际板的横纵量距校准，再用同一网格下载图案和带接缝的分板文件。",
+      "inputs": [
+        {
+          "id": "source",
+          "kind": "file",
+          "label": "选择图片",
+          "required": true,
+          "typical": {
+            "kind": "photo",
+            "profile": "约1200万像素、3–6 MB 的手机照片，通常为 JPEG，主体可能偏离画面中心"
+          }
+        },
+        {
+          "id": "width",
+          "kind": "number",
+          "label": "图宽（格）"
+        },
+        {
+          "id": "palette",
+          "kind": "select",
+          "label": "豆子色卡",
+          "options": [
+            {
+              "value": "mard-221-alfonse-doudou",
+              "label": "MARD 221"
+            },
+            {
+              "value": "coco-291",
+              "label": "可可"
+            },
+            {
+              "value": "manman-278",
+              "label": "漫漫"
+            },
+            {
+              "value": "panpan-289",
+              "label": "盼盼"
+            },
+            {
+              "value": "mixiaowo-290",
+              "label": "咪小窝"
+            }
+          ]
+        },
+        {
+          "id": "crop",
+          "kind": "text",
+          "label": "裁切范围（左、上、宽、高，像素）",
+          "placeholder": "例如 12, 8, 96, 72"
+        },
+        {
+          "id": "max-colors",
+          "kind": "number",
+          "label": "最多用色"
+        },
+        {
+          "id": "zoom",
+          "kind": "number",
+          "label": "网格缩放（%）"
+        },
+        {
+          "id": "board-cols",
+          "kind": "number",
+          "label": "每板列数"
+        },
+        {
+          "id": "board-rows",
+          "kind": "number",
+          "label": "每板行数"
+        },
+        {
+          "id": "x-intervals",
+          "kind": "number",
+          "label": "横向间隔数"
+        },
+        {
+          "id": "x-distance",
+          "kind": "number",
+          "label": "实体横向跨距（毫米）"
+        },
+        {
+          "id": "y-intervals",
+          "kind": "number",
+          "label": "纵向间隔数"
+        },
+        {
+          "id": "y-distance",
+          "kind": "number",
+          "label": "实体纵向跨距（毫米）"
+        },
+        {
+          "id": "x-measured",
+          "kind": "number",
+          "label": "纸上横向实测（毫米）"
+        },
+        {
+          "id": "y-measured",
+          "kind": "number",
+          "label": "纸上纵向实测（毫米）"
+        },
+        {
+          "id": "print-width",
+          "kind": "number",
+          "label": "格图可用区宽（毫米）"
+        },
+        {
+          "id": "print-height",
+          "kind": "number",
+          "label": "格图可用区高（毫米）"
+        }
+      ],
+      "output": {
+        "label": "格图、材料清单与可打印分板",
+        "description": "在本机按方向解码；动画用首帧并提示。默认全图，图宽48格，MARD 221，未另填时不限色数。拖拽裁切框和键盘编辑的裁切文本反映同一矩形，输入支持中英文逗号，左和上从0开始，宽和高为正整数，边界检查用方向修正后的像素空间。格高是图宽乘裁切高宽比四舍五入，至少一格。按源像素面积采样，颜色用透明度加权，覆盖低于一半为空；整数比例放大保留像素边缘。将有效格的标准屏幕色值换为 Lab 并按平方距离匹配选定"
+      },
+      "acceptance": [
+        {
+          "id": "match-and-recount",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "4 × 2 格"
+            },
+            {
+              "kind": "contains",
+              "value": "共 6 颗"
+            }
+          ],
+          "actions": [
+            {
+              "do": "wait-for",
+              "target": "[data-tool=bead-pattern]",
+              "attr": "data-state",
+              "value": "partial",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "type",
+              "target": "#width",
+              "text": "4"
+            },
+            {
+              "do": "select",
+              "target": "#palette",
+              "value": "mard-221-alfonse-doudou"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool=bead-pattern]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-color=A1]",
+              "contains": "3 颗"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-color=B7]",
+              "contains": "3 颗"
+            },
+            {
+              "do": "click",
+              "target": "[data-color=B7]"
+            },
+            {
+              "do": "click",
+              "target": "[data-cell=\"1-1\"]"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-color=A1]",
+              "contains": "2 颗"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-color=B7]",
+              "contains": "4 颗"
+            },
+            {
+              "do": "click",
+              "target": "[data-clear-cell]"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "共 5 颗"
+            },
+            {
+              "do": "click",
+              "target": "[data-undo]"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-color=B7]",
+              "contains": "4 颗"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "palette-grid.gif",
+              "mimeType": "image/gif",
+              "base64": "R0lGODlhBAACAPEAAPr1zT6ufAAAAP///yH5BAEAAAIALAAAAAAEAAIAAAIHBMFQBMNQBQA7"
+            }
+          }
+        },
+        {
+          "id": "crop-and-export-png",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "3 × 2 格"
+            },
+            {
+              "kind": "contains",
+              "value": "共 4 颗"
+            }
+          ],
+          "actions": [
+            {
+              "do": "wait-for",
+              "target": "[data-tool=bead-pattern]",
+              "attr": "data-state",
+              "value": "partial",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "click",
+              "target": "[data-more]"
+            },
+            {
+              "do": "type",
+              "target": "#crop",
+              "text": "1,0,3,2"
+            },
+            {
+              "do": "click",
+              "target": "[data-apply-crop]"
+            },
+            {
+              "do": "type",
+              "target": "#width",
+              "text": "3"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool=bead-pattern]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-color=A1]",
+              "contains": "1 颗"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-color=B7]",
+              "contains": "3 颗"
+            },
+            {
+              "do": "click",
+              "target": "[data-open-export]"
+            },
+            {
+              "do": "download",
+              "target": "[data-download-png]",
+              "minBytes": 64,
+              "type": "png"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "palette-grid.gif",
+              "mimeType": "image/gif",
+              "base64": "R0lGODlhBAACAPEAAPr1zT6ufAAAAP///yH5BAEAAAIALAAAAAAEAAIAAAIHBMFQBMNQBQA7"
+            }
+          }
+        },
+        {
+          "id": "calibrate-and-keep-board-ids",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "96 × 48 格"
+            },
+            {
+              "kind": "contains",
+              "value": "共 3456 颗"
+            },
+            {
+              "kind": "contains",
+              "value": "2 块拼板"
+            }
+          ],
+          "actions": [
+            {
+              "do": "wait-for",
+              "target": "[data-tool=bead-pattern]",
+              "attr": "data-state",
+              "value": "partial",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "type",
+              "target": "#width",
+              "text": "96"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool=bead-pattern]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "click",
+              "target": "[data-open-export]"
+            },
+            {
+              "do": "click",
+              "target": "校准与分板"
+            },
+            {
+              "do": "type",
+              "target": "#board_cols",
+              "text": "48"
+            },
+            {
+              "do": "type",
+              "target": "#board_rows",
+              "text": "48"
+            },
+            {
+              "do": "type",
+              "target": "#x_intervals",
+              "text": "20"
+            },
+            {
+              "do": "type",
+              "target": "#x_distance",
+              "text": "100"
+            },
+            {
+              "do": "type",
+              "target": "#y_intervals",
+              "text": "20"
+            },
+            {
+              "do": "type",
+              "target": "#y_distance",
+              "text": "80"
+            },
+            {
+              "do": "download",
+              "target": "[data-download-calibration]",
+              "minBytes": 500,
+              "type": "pdf"
+            },
+            {
+              "do": "type",
+              "target": "#x_measured",
+              "text": "98"
+            },
+            {
+              "do": "type",
+              "target": "#y_measured",
+              "text": "82"
+            },
+            {
+              "do": "type",
+              "target": "#print_width",
+              "text": "180"
+            },
+            {
+              "do": "type",
+              "target": "#print_height",
+              "text": "250"
+            },
+            {
+              "do": "click",
+              "target": "[data-apply-calibration]"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-pitch-x]",
+              "contains": "5.10 毫米"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-pitch-y]",
+              "contains": "3.90 毫米"
+            },
+            {
+              "do": "assert-count",
+              "target": "[data-print-sheet]",
+              "min": 4,
+              "max": 4
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-print-sheet][data-board-id=\"1-1\"][data-page-index=\"2\"]",
+              "contains": "板 1-1"
+            },
+            {
+              "do": "download",
+              "target": "[data-download-boards]",
+              "minBytes": 500,
+              "type": "pdf"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "palette-grid.gif",
+              "mimeType": "image/gif",
+              "base64": "R0lGODlhBAACAPEAAPr1zT6ufAAAAP///yH5BAEAAAIALAAAAAAEAAIAAAIHBMFQBMNQBQA7"
+            }
+          }
+        },
+        {
+          "id": "corrupt-image",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "这张图片读不出来，请重新选择原文件或换一张图片。"
+            }
+          ],
+          "actions": [
+            {
+              "do": "wait-for",
+              "target": "[data-tool=bead-pattern]",
+              "attr": "data-state",
+              "value": "error",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "这张图片读不出来，请重新选择原文件或换一张图片。"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "broken.png",
+              "mimeType": "image/png",
+              "base64": "iVBORw0KGgo="
+            }
+          },
+          "expectedState": "error"
+        },
+        {
+          "id": "unsupported-file",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "请选择 JPG、PNG、WebP 或 GIF 图片。"
+            }
+          ],
+          "actions": [
+            {
+              "do": "wait-for",
+              "target": "[data-tool=bead-pattern]",
+              "attr": "data-state",
+              "value": "error",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "请选择 JPG、PNG、WebP 或 GIF 图片。"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "notes.txt",
+              "mimeType": "text/plain",
+              "base64": "bm90IGFuIGltYWdl"
+            }
+          },
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "原图、裁切、匹配、改格、计算和基础下载只在浏览器内处理，不上传输入、文件名或输出。色卡和打印代码随本站分发。购买增强套件时，经明确确认才发送最终网格、色号、板型，原图留在设备。手动保存的板型可从同一浏览器清除。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "file-transform"
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "原图、裁切、匹配、改格、计算和基础下载只在浏览器内处理，不上传输入、文件名或输出。色卡和打印代码随本站分发。购买增强套件时，经明确确认才发送最终网格、色号、板型，原图留在设备。手动保存的板型可从同一浏览器清除。"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform"],"requiresAuth":true,"requiresBilling":false},
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "be4088871737c10dc386a5ac79431da1faef4c5b459f51349efb7df872828115",
   "assetPlan": [
-  {
-    "path": "/images/board-registration.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "hero subject",
-    "source": "https://images.pexels.com/photos/7285977/pexels-photo-7285977.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/man-doing-art-and-craft-at-table-at-home-7285977/",
-    "license": "pexels-license",
-    "attribution": "kaboompics via Pexels",
-    "kind": "decorative",
-    "role": "hero-subject",
-    "route": "/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "工具后的第一道阅读换气。长幅平视，保留接缝与手指之间的关系，保持原色，不让工具入口变成照片上的文字。"
-  },
-  {
-    "path": "/images/crop-margins.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "section media",
-    "source": "https://images.pexels.com/photos/7014429/pexels-photo-7014429.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/crop-person-choosing-photo-of-cactus-at-table-7014429/",
-    "license": "pexels-license",
-    "attribution": "George Milton via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "input-and-edit",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "在裁切段旁用小幅自然光俯拍，保留照片四周，不叠放字或工具界面。"
-  },
-  {
-    "path": "/images/bead-groups.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "section media",
-    "source": "https://images.pexels.com/photos/18609437/pexels-photo-18609437.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/person-placing-beads-on-string-18609437/",
-    "license": "pexels-license",
-    "attribution": "Lisett Kruusimäe via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "palette-and-count",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "备料文字旁配局部近景，保留相邻两组之间的自然空隙，不强行给图中的材料配色号。"
-  },
-  {
-    "path": "/images/cross-axis.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "section media",
-    "source": "https://images.pexels.com/photos/8447773/pexels-photo-8447773.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/woman-measuring-with-yellow-pencil-on-board-8447773/",
-    "license": "pexels-license",
-    "attribution": "Los Muertos Crew via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "calibrate-and-print",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "沿校准段阅读边呈现清晰的量尺近景，不裁掉手和沿边关系。"
-  },
-  {
-    "path": "/images/board-handoff.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "section media",
-    "source": "https://images.pexels.com/photos/27705056/pexels-photo-27705056.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/two-girls-sitting-on-a-rug-with-beads-and-beads-27705056/",
-    "license": "pexels-license",
-    "attribution": "Polesie Toys via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/pricing/",
-    "sectionId": "comparison",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "价格和表清楚读完后的小横幅，手和接点留完整。"
-  },
-  {
-    "path": "/images/report-cell.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "section media",
-    "source": "https://images.pexels.com/photos/8834238/pexels-photo-8834238.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/an-animation-of-a-hand-in-black-background-8834238/",
-    "license": "pexels-license",
-    "attribution": "cottonbro CG studio via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/contact/",
-    "sectionId": "message-details",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "与图纸异常说明相邻，独立于表单和发送状态。"
-  }
-],
+    {
+      "path": "/images/board-registration.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "hero subject",
+      "source": "https://images.pexels.com/photos/7285977/pexels-photo-7285977.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/man-doing-art-and-craft-at-table-at-home-7285977/",
+      "license": "pexels-license",
+      "attribution": "kaboompics via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "工具后的第一道阅读换气。长幅平视，保留接缝与手指之间的关系，保持原色，不让工具入口变成照片上的文字。"
+    },
+    {
+      "path": "/images/crop-margins.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/7014429/pexels-photo-7014429.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/crop-person-choosing-photo-of-cactus-at-table-7014429/",
+      "license": "pexels-license",
+      "attribution": "George Milton via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "input-and-edit",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "在裁切段旁用小幅自然光俯拍，保留照片四周，不叠放字或工具界面。"
+    },
+    {
+      "path": "/images/bead-groups.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/18609437/pexels-photo-18609437.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/person-placing-beads-on-string-18609437/",
+      "license": "pexels-license",
+      "attribution": "Lisett Kruusimäe via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "palette-and-count",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "备料文字旁配局部近景，保留相邻两组之间的自然空隙，不强行给图中的材料配色号。"
+    },
+    {
+      "path": "/images/cross-axis.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/8447773/pexels-photo-8447773.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/woman-measuring-with-yellow-pencil-on-board-8447773/",
+      "license": "pexels-license",
+      "attribution": "Los Muertos Crew via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "calibrate-and-print",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "沿校准段阅读边呈现清晰的量尺近景，不裁掉手和沿边关系。"
+    },
+    {
+      "path": "/images/board-handoff.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/27705056/pexels-photo-27705056.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/two-girls-sitting-on-a-rug-with-beads-and-beads-27705056/",
+      "license": "pexels-license",
+      "attribution": "Polesie Toys via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/pricing/",
+      "sectionId": "comparison",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "价格和表清楚读完后的小横幅，手和接点留完整。"
+    },
+    {
+      "path": "/images/report-cell.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/8834238/pexels-photo-8834238.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/an-animation-of-a-hand-in-black-background-8834238/",
+      "license": "pexels-license",
+      "attribution": "cottonbro CG studio via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/contact/",
+      "sectionId": "message-details",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "与图纸异常说明相邻，独立于表单和发送状态。"
+    }
+  ],
   "recipeCss": ":root{--background:#F3F8F6;--surface:#FFFFFF;--text:#142A27;--accent:#005B4E;--secondary:#A9DFD2;--muted:#45625B;--edge:#53746B;--accent-ink:#FFFFFF;--display:'ZCOOL XiaoWei',serif;--body:'Noto Sans SC',sans-serif;--space-unit:8px;--space-group:32px;--space-section:64px;--space-gutter:clamp(16px,4vw,32px);--size-display:52px;--size-section:28px;--size-body:17px;--size-small:14px;--radius:8px;--panel-radius:16px}*{box-sizing:border-box}html,body{margin:0;background:var(--background);color:var(--text)}body{font:400 var(--size-body)/1.75 var(--body);letter-spacing:0}h1,h2,h3,.lead{text-wrap:balance}p,li,figcaption{text-wrap:pretty;overflow-wrap:anywhere}h1,h2{font:600 var(--size-section)/1.18 var(--display)}h1{font-size:var(--size-display)}h3{font-size:var(--size-body)}small,figcaption{font-size:var(--size-small)}.wrap{max-width:1200px;margin-inline:auto;padding-inline:var(--space-gutter)}.reading{max-width:36em;margin-inline:auto}.tool-stage{background:var(--secondary)}.tool-card{background:var(--surface);border-radius:var(--panel-radius)}a{color:var(--accent);text-underline-offset:.19em}button,input,select,textarea{font:inherit;color:inherit;min-width:0}button,.button,input:not([type=file]),select,textarea{min-height:44px;border-radius:var(--radius);border:2px solid var(--edge);background:var(--surface);padding:7px 12px}button,.button,summary{cursor:pointer}.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}button:hover,.button:hover,input:hover,select:hover,textarea:hover{background:#E3F1EC}button:active,.button:active{background:#CCE7DE}.primary:hover{background:#004B40}.primary:active{background:#003D33}button:disabled,[aria-disabled=true]{background:#D6E8E1;color:#45625B;border-color:#8CA69D}.drop{border:2px dashed var(--edge);border-radius:var(--radius)}.drop.is-dragover{border-style:solid;border-color:var(--accent);background:#E3F1EC}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--accent)}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:start;padding:12px;border-bottom:1px solid var(--edge)}.table-scroll{max-width:100%;overflow:auto}.arrive{animation:appear .16s ease-out both}@keyframes appear{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media(max-width:720px){:root{--size-display:32px;--space-group:24px;--space-section:48px}img,canvas{max-inline-size:100%;height:auto}}@media(prefers-reduced-motion:reduce){.arrive{animation:none}*{scroll-behavior:auto!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "bead-pattern"
+    "executableCapabilityIds": [
+      "bead-pattern"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&display=swap"],
   "ogImage": "/images/board-registration.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "制作",
-    "links": [
-      {
-        "label": "拼豆图纸生成",
-        "href": "/"
-      },
-      {
-        "label": "打印套件价格",
-        "href": "/pricing/"
-      }
-    ]
-  },
-  {
-    "title": "支持",
-    "links": [
-      {
-        "label": "联系我们",
-        "href": "/contact/"
-      },
-      {
-        "label": "图片与隐私",
-        "href": "/privacy/"
-      },
-      {
-        "label": "使用条款",
-        "href": "/terms/"
-      },
-      {
-        "label": "退款说明",
-        "href": "/refund/"
-      }
+    {
+      "title": "制作",
+      "links": [
+        {
+          "label": "拼豆图纸生成",
+          "href": "/"
+        },
+        {
+          "label": "打印套件价格",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "支持",
+      "links": [
+        {
+          "label": "联系我们",
+          "href": "/contact/"
+        },
+        {
+          "label": "图片与隐私",
+          "href": "/privacy/"
+        },
+        {
+          "label": "使用条款",
+          "href": "/terms/"
+        },
+        {
+          "label": "退款说明",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "© 拼豆图纸生成。与所列拼豆品牌无隶属关系。",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
     ]
   }
-],
-  "footerNote": "© 拼豆图纸生成。与所列拼豆品牌无隶属关系。"
 }

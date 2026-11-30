@@ -1,3 +1,5 @@
+import { planResponse } from './backend/plan.mjs';
+
 const cspManifestCache = new WeakMap();
 
 export function cspRouteKey(pathname) {
@@ -31,7 +33,7 @@ async function api(request, env, url) {
     await env.DB.prepare('INSERT INTO shipsite_contact_messages (id,created_at,email,name,message,order_ref) VALUES (?,?,?,?,?,?)').bind(id(), new Date().toISOString(), email, String(data.name || '').slice(0, 100), message, String(data.orderRef || '')).run();
     return json({ ok: true, message: '留言已保存，我们会通过邮箱回复。' });
   }
-  if (path === '/api/pay/plan' && request.method === 'GET') return json({ plans: [{ id: 'enhanced-print-kit', name: '增强打印套件', amount_usd: 3.99, type: 'one_time', max_boards: 12, entitlement: '冻结版本与增强打印参数' }], publicSalesAllowed: false });
+  if (path === '/api/pay/plan' && request.method === 'GET') return json(planResponse());
   if (path === '/api/auth/me' && request.method === 'GET') return json({ authenticated: false, user: null });
   if (path === '/api/auth/google/start' || path === '/api/auth/google/callback') return missing();
   if (path === '/api/auth/logout' && request.method === 'POST') return json({ ok: true });

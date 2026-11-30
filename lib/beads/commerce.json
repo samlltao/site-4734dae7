@@ -1,0 +1,20 @@
+{
+  "free": {
+    "id": "free",
+    "name": "免费制图",
+    "billing_period": "none",
+    "amount_minor": 0,
+    "limits": { "projects_per_run": 1, "metered_units_per_month": 0 },
+    "entitlements": ["本机制图与逐格编辑", "材料清单与图片导出", "双轴校准和基础分板打印"]
+  },
+  "enhanced": {
+    "id": "enhanced-project",
+    "name": "增强打印套件",
+    "billing_period": "none",
+    "amount_minor": 399,
+    "limits": { "projects": 1, "max_boards": 12, "metered_units_per_month": 0 },
+    "entitlements": ["一个确认版本的增强打印 PDF", "逐格色号和坐标", "全局板位总图和分板材料附页", "凭购买记录重取同一版本"]
+  },
+  "currency": "USD",
+  "disclosureVersion": "enhanced-project-v1"
+}
