@@ -88,8 +88,7 @@ input[type="range"]:active::-moz-range-thumb { background: #003d33; }
 .bead-progress progress { inline-size: min(100%, 320px); accent-color: var(--accent); display: block; }
 .bead-tool [role="alert"] { color: var(--error-ink); }
 .bead-result { min-inline-size: 0; margin-block-start: 16px; animation: reveal-result .16s ease-out both; }
-.bead-plot { display: grid; place-items: center; min-width: 0; max-inline-size: 100%; background: var(--background); border-radius: var(--radius); padding: 8px; }
-.bead-plot svg, .bead-plot canvas { display: block; max-width: 100%; max-height: 360px; }
+.bead-plot { min-inline-size: 0; max-inline-size: 100%; background: var(--background); border-radius: var(--radius); padding: 8px; }
 @keyframes reveal-result { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
 .home-copy, .inner-page { padding-block: 48px var(--space-section); }
@@ -187,3 +186,27 @@ main :is(p, li) a:not([class]), .text-action { text-decoration: underline; text-
 .bead-example img { object-fit: contain; }
 .bead-example a { text-decoration: underline; text-underline-offset: .19em; }
 .bead-original { display: block; max-width: 100%; width: auto; height: auto; max-height: 100px; object-fit: contain; }
+
+/* Home workbench: preserve cell size, with panning inside the grid pane. */
+.home-shell .bead-result { display: grid; gap: 10px; align-content: start; }
+.home-shell .bead-result-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; }
+.home-shell .bead-result-head h2, .home-shell .bead-result-head p { margin: 0; }
+.home-shell #zoom { inline-size: 6em; }
+.home-shell .bead-plot { display: block; overflow: auto; max-block-size: min(50vh, 320px); }
+.home-shell .bead-plot .bead-cells { max-inline-size: none; }
+.home-shell :is(.edit-row,.export-row,.export-menu,.materials) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.home-shell .edit-row select { max-inline-size: 100%; }
+.home-shell .materials { max-block-size: 6.5rem; overflow: auto; }
+.home-shell .cal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 8px; }
+.home-shell .cal-grid input { inline-size: 100%; }
+.home-shell .calibration-panel button { margin: 8px 8px 0 0; }
+@media (min-width: 1100px) {
+  .home-shell .bead-tool.has-grid { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(0, 2fr); gap: 24px; align-items: start; }
+  .home-shell .has-grid .bead-controls { align-content: start; max-block-size: min(57vh, 500px); overflow: auto; padding: 4px; }
+  .home-shell .has-grid .bead-original { max-block-size: 140px; }
+  .home-shell .bead-result { margin-block-start: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
+  .home-shell :is(.bead-result-head,.edit-row,.export-row,.calibration-panel) { grid-column: 1 / -1; }
+  .home-shell .bead-plot { grid-row: 2; grid-column: 2; max-block-size: min(32vh, 310px); }
+  .home-shell .materials { grid-row: 2; grid-column: 1; align-content: start; max-block-size: min(32vh, 310px); }
+  .home-shell .calibration-panel { max-block-size: 320px; overflow: auto; padding: 4px; }
+}
