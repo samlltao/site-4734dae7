@@ -1,5 +1,6 @@
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from 'pdf-lib';
 import type { Grid } from './grid';
+import { papers, type BoardPlan, type Calibration, type Tile } from './boards';
 
 const pt = (mm: number) => mm * 72 / 25.4;
 const ink = rgb(0.06, 0.20, 0.18);
@@ -7,32 +8,6 @@ const seam = rgb(0.05, 0.42, 0.36);
 const gray = rgb(0.38, 0.43, 0.42);
 const white = rgb(1, 1, 1);
 const cellRGB = (r: number, g: number, b: number) => rgb(r / 255, g / 255, b / 255);
-
-export type PrintSize = { pitchX: number; pitchY: number; width: number; height: number };
-export type Tile = { board: string; id: string; x: number; y: number; cols: number; rows: number };
-
-export function getTiles(grid: Pick<Grid, 'width' | 'height'>, boardCols: number, boardRows: number, size: PrintSize) {
-  const maxCols = Math.floor(size.width / size.pitchX + 1e-8);
-  const maxRows = Math.floor(size.height / size.pitchY + 1e-8);
-  if (maxCols < 1 || maxRows < 1) throw new RangeError('print-area');
-  const tiles: Tile[] = [];
-  let boardCount = 0;
-  for (let y = 0; y < grid.height; y += boardRows) {
-    for (let x = 0; x < grid.width; x += boardCols) {
-      const board = `${1 + Math.floor(y / boardRows)}-${1 + Math.floor(x / boardCols)}`;
-      const cols = Math.min(grid.width - x, boardCols);
-      const rows = Math.min(grid.height - y, boardRows);
-      let page = 0;
-      boardCount++;
-      for (let dy = 0; dy < rows; dy += maxRows) {
-        for (let dx = 0; dx < cols; dx += maxCols) {
-          tiles.push({ board, id: `${board}.${++page}`, x: x + dx, y: y + dy, cols: Math.min(maxCols, cols - dx), rows: Math.min(maxRows, rows - dy) });
-        }
-      }
-    }
-  }
-  return { tiles, boardCount };
-}
 
 function line(page: PDFPage, x: number, y: number, toX: number, toY: number, strong = false) {
   page.drawLine({ start: { x, y }, end: { x: toX, y: toY }, color: strong ? seam : gray, thickness: strong ? 0.8 : 0.25 });
@@ -42,14 +17,15 @@ function label(page: PDFPage, font: PDFFont, text: string, x: number, y: number,
   page.drawText(text, { x, y, font, size, color: ink });
 }
 
-export async function calibrationPdf(size: PrintSize, xIntervals: number, yIntervals: number) {
+export async function calibrationPdf({pitch, xIntervals, yIntervals, paper}: Calibration) {
   const pdf = await PDFDocument.create();
   const font = await pdf.embedFont(StandardFonts.Helvetica);
-  const dx = pt(size.pitchX);
-  const dy = pt(size.pitchY);
+  const dx = pt(pitch.x);
+  const dy = pt(pitch.y);
   const w = dx * xIntervals;
   const h = dy * yIntervals;
-  const page = pdf.addPage([Math.max(pt(210), w + pt(37)), Math.max(pt(297), h + pt(37))]);
+  const [width, height] = papers[paper];
+  const page = pdf.addPage([pt(width), pt(height)]);
   const left = pt(24);
   const top = page.getHeight() - pt(26);
   label(page, font, 'Print at actual size / 100%', pt(12), page.getHeight() - pt(12), 14);
@@ -84,17 +60,18 @@ function sheet(page: PDFPage, font: PDFFont, grid: Grid, tile: Tile, dx: number,
   for (let i = 0; i <= rows; i++) line(page, left, top - dy * i, left + cols * dx, top - dy * i, i === 0 || i === rows);
 }
 
-export async function patternPdf(grid: Grid, tiles: Tile[], size: PrintSize, boardCols: number, boardRows: number) {
+export async function patternPdf(grid: Grid, {tiles, size, boardCols, boardRows}: BoardPlan) {
   const pdf = await PDFDocument.create();
   const font = await pdf.embedFont(StandardFonts.Helvetica);
   const margin = pt(10);
-  const pageWidth = pt(size.width) + 2 * margin;
-  const pageHeight = pt(size.height) + 2 * margin + pt(14);
+  const [widthMm, heightMm] = papers[size.paper];
+  const pageWidth = pt(widthMm);
+  const pageHeight = pt(heightMm);
   const index = pdf.addPage([pageWidth, pageHeight]);
   const scale = Math.min(pt(size.width) / grid.width, pt(size.height) / grid.height);
   const top = pageHeight - margin - pt(12);
   label(index, font, 'Board index', margin, pageHeight - margin - 1, 15);
-  sheet(index, font, grid, { id: '', board: '', x: 0, y: 0, cols: grid.width, rows: grid.height }, scale, scale, margin, top);
+  sheet(index, font, grid, { id: '', board: '', page: 0, x: 0, y: 0, cols: grid.width, rows: grid.height }, scale, scale, margin, top);
   for (let x = boardCols; x < grid.width; x += boardCols) line(index, margin + x * scale, top, margin + x * scale, top - grid.height * scale, true);
   for (let y = boardRows; y < grid.height; y += boardRows) line(index, margin, top - y * scale, margin + grid.width * scale, top - y * scale, true);
   const named = new Set<string>();

@@ -9,6 +9,7 @@ export default function ContactPage({route, content, config}: NativeRouteProps) 
   return <><SiteHeader config={config} currentPath={route.path}/><main className="site-container inner-page contact-page" id="main">
     <article className="contact-layout">
       <div className="contact-information"><h1>{content.h1}</h1><p className="lead"><Text value={content.heroText}/></p>
+        <a className="text-action contact-form-jump" href="#contact-form">{ui.openContact}</a>
         {content.sections.map(section => <Section key={section.id} section={section}/>)}
         <a className="text-action" href="/">{ui.backToTool}</a>
       </div>
