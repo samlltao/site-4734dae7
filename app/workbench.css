@@ -198,6 +198,15 @@ main :is(p, li) a:not([class]), .text-action { text-decoration: underline; text-
 .home-shell .bead-plot { display: block; overflow: auto; max-block-size: min(50vh, 320px); }
 .home-shell .bead-plot .bead-cells { max-inline-size: none; }
 .home-shell :is(.edit-row,.export-row,.export-menu,.materials) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bead-cell[data-board-seam-x], .bead-cell[data-board-seam-y] { position: relative; }
+.bead-cell[data-board-seam-x]::before, .bead-cell[data-board-seam-y]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.bead-cell[data-board-seam-x]::before { border-inline-start: 2px solid #163730; box-shadow: inset 1px 0 #fff; }
+.bead-cell[data-board-seam-y]::after { border-block-start: 2px solid #163730; box-shadow: inset 0 1px #fff; }
 .home-shell .edit-row select { max-inline-size: 100%; }
 .home-shell .materials { max-block-size: 6.5rem; overflow: auto; }
 .home-shell .cal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 8px; }

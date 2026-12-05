@@ -52,7 +52,7 @@ export function getTiles(grid: { width: number; height: number }, boardCols: num
   const maxCols = Math.floor(size.width / size.pitchX + 1e-8);
   const maxRows = Math.floor(size.height / size.pitchY + 1e-8);
   if (!(maxCols >= 1 && maxRows >= 1 && size.width <= area.width && size.height <= area.height)) {
-    throw new RangeError('print-area');
+    return { error: '可打印区域放不下一格。请增大可打印宽高、使用更大纸张，或核对横纵格距。' } as const;
   }
   const boards = partition(grid, boardCols, boardRows);
   const tiles: Tile[] = [];
@@ -60,13 +60,15 @@ export function getTiles(grid: { width: number; height: number }, boardCols: num
     let page = 0;
     for (let dy = 0; dy < height; dy += maxRows) {
       for (let dx = 0; dx < width; dx += maxCols) {
-        if (tiles.length >= sheetLimit) throw new RangeError('print-pages');
+        if (tiles.length >= sheetLimit) {
+          return { error: `分页超过 ${sheetLimit} 张。请增大每板格数或可打印区域后再下载。` } as const;
+        }
         page++;
         tiles.push({ board, id: `${board}.${page}`, page, x: x + dx, y: y + dy, cols: Math.min(maxCols, width - dx), rows: Math.min(maxRows, height - dy) });
       }
     }
   }
-  return { tiles, boards, boardCount: boards.length };
+  return { value: { tiles, boards, boardCount: boards.length } } as const;
 }
 
 const positive = (value: number) => Number.isFinite(value) && value > 0;
@@ -113,11 +115,6 @@ export function planBoards(grid: { width: number; height: number }, inputs: Boar
     pitchX: calibration.pitch.x, pitchY: calibration.pitch.y, paper: calibration.paper,
   };
   const split = getTiles(grid, boardCols, boardRows, size);
-  if (!split) {
-    if (size.width < size.pitchX || size.height < size.pitchY) {
-      return { error: '可打印区域放不下一格。请增大可打印宽高、使用更大纸张，或核对横纵格距。' };
-    }
-    return { error: `分页超过 ${sheetLimit} 张。请增大每板格数或可打印区域后再下载。` };
-  }
-  return { value: { ...split, size, boardCols, boardRows } };
+  if (!split.value) return { error: split.error };
+  return { value: { ...split.value, size, boardCols, boardRows } };
 }
