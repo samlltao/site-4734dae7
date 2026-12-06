@@ -26,7 +26,7 @@ export default function ContactForm({ui}: {ui: UiStrings}) {
     } catch { setStatus(ui.contactFailed); }
     finally { setSending(false); }
   }
-  return <form className="contact-form" data-shipsite-contact action="/api/_site/contact" method="post" onSubmit={submit}>
+  return <form id="contact-form" className="contact-form" data-shipsite-contact action="/api/_site/contact" method="post" onSubmit={submit}>
     <label className="form-field"><span>{ui.contactOptionalName}</span><input name="name" autoComplete="name" maxLength={100}/></label>
     <label className="form-field"><span>{ui.contactReplyEmail}</span><input name="email" type="email" autoComplete="email" required maxLength={254}/></label>
     <label className="form-field"><span>{ui.contactYourMessage}</span><textarea name="message" required rows={6} maxLength={4000}/></label>

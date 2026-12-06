@@ -1,0 +1,8 @@
+{
+  "maxCells": 65536,
+  "paletteVersion": "178dafbc9e77d3de556550dbd058270200129186",
+  "papers": {"A4": [210, 297], "Letter": [215.9, 279.4]},
+  "horizontalAllowanceMm": 20,
+  "verticalAllowanceMm": 34,
+  "maxSheets": 512
+}
