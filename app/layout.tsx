@@ -3,6 +3,9 @@
 // owns <html>/<head>, but Next 16 hoists imported stylesheets into the
 // rendered head via React's stylesheet precedence, so the link lands beside
 // the site's recipe sheet.
+import "@fontsource/noto-sans-sc/400.css";
+import "@fontsource/noto-sans-sc/700.css";
+import "@fontsource/zcool-xiaowei/400.css";
 import "./globals.css";
 import { SiteEvents } from "../components/site/SiteEvents";
 

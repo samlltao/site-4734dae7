@@ -351,8 +351,7 @@ async function run() {
       console.log('SKIP photo run: set SHIPSITE_VERIFY_IMAGE to a real photo to upload');
     }
 
-    const fatal = consoleErrors.filter((text) => !/fonts\.gstatic|favicon|preload/i.test(text));
-    check('no console errors', fatal.length === 0, fatal.slice(0, 3).join(' | '));
+    check('no console errors', consoleErrors.length === 0, consoleErrors.slice(0, 3).join(' | '));
   } finally {
     await context.close();
     await browser.close();

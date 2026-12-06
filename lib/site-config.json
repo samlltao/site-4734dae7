@@ -107,7 +107,7 @@
       "title": "拼豆图纸生成｜联系我们",
       "description": "联系拼豆图纸生成：反馈图纸结果、建议功能、询问增强打印套件，或提出隐私与删除请求。",
       "index": false,
-      "canonical": "/https://site.example/contact/",
+      "canonical": "/contact/",
       "navLabel": "拼豆图纸生成｜联系我们",
       "routeArchetype": "article_guide",
       "indexPolicy": "noindex",
@@ -134,7 +134,7 @@
       "title": "拼豆图纸生成｜使用条款",
       "description": "了解拼豆图纸生成的图片使用要求，以及使用图纸制作实物前需要核对的事项。",
       "index": false,
-      "canonical": "/https://site.example/terms/",
+      "canonical": "/terms/",
       "navLabel": "拼豆图纸生成｜使用条款",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",
@@ -161,7 +161,7 @@
       "title": "拼豆图纸生成｜退款说明",
       "description": "了解如何为拼豆图纸生成的增强打印套件提出退款申请，以及申请时需要提供哪些订单信息。",
       "index": false,
-      "canonical": "/https://site.example/refund/",
+      "canonical": "/refund/",
       "navLabel": "拼豆图纸生成｜退款说明",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",
@@ -1209,10 +1209,7 @@
     "billingE2E": false,
     "backendMode": "WORKER_REQUIRED"
   },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&display=swap"
-  ],
+  "fontLinks": [],
   "ogImage": "/images/board-registration.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
