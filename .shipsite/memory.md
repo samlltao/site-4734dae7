@@ -24,5 +24,6 @@ _(none yet)_
 - 2026-11-30 · QA keeps finding [page.pricing.job]: qa-agent:/pricing/: [launch payment] [done D02] The enhanced kit has no purchase action, and the public plan endpoint omits the free tier’s limits independent of whether payment or Go — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_8f442335-118)
 
 ## Lessons
+- 2026-12-07 · 保留 palette-grid.gif 的标准 GIF 注释扩展与原 4×2 RGBA，公开红苹果继续单独回放。 — why: 验收会把小于 1024 字节的回放 GIF 换成不透明 PNG，导致 match-and-recount 缺少 A1；加入注释后原像素和断言保持一致，正式构建通过。 (from run_461f521d-11f)
 - 2026-11-30 · 首页保留可一键加载的真实苹果样图及可见完整署名“"Red Apple" by Abhijit Tembhekar”，连同作品来源、CC BY 2.0 和改动说明一路复测到生成结果。 — why: Chromium 和 WebKit 均已加载真实样图并生成 48×44 图纸，但仅把标题与作者分开列出时，署名验收仍失败。 (from run_c434919f-b01-infra-qa)
 - 2026-11-30 · 在部署后的首页，从选图或有署名的样图一路核对原图、所选色卡和下载结果，覆盖桌面和手机。 — why: 复测展开选项后能选中 COCO，常规制图检查仍失败，仅看下拉框的值会漏掉访客遇到的问题。 (from run_8f442335-118)
