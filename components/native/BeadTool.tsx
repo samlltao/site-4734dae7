@@ -43,11 +43,17 @@ export default function BeadTool({ui}:{ui:Ui}) {
  const [queuedRun, setQueuedRun] = useState(false);
  useEffect(() => () => { ++decodeOwner.current; ++op.current }, []);
  useEffect(() => () => { if (preview) URL.revokeObjectURL(preview) }, [preview]);
- async function load(inputFile?: File | (() => Promise<File>)) {
+ async function exampleFile() {
+   const response = await fetch('/examples/red-apple.jpg');
+   if (!response.ok) throw new Error('Example unavailable');
+   return new File([await response.blob()], 'Red Apple.jpg', { type: 'image/jpeg' });
+ }
+ useEffect(() => { void load(exampleFile, true) }, []);
+ async function load(inputFile?: File | (() => Promise<File>), runOnLoad = false) {
    if (!inputFile) return;
    const token = ++decodeOwner.current;
    ++op.current;
-   pendingRun.current = false;
+   pendingRun.current = runOnLoad;
    setQueuedRun(false);
    setDecoding(true);
    setSource(undefined); setPreview(''); setGrid(undefined); setHistory([]);
@@ -127,11 +133,7 @@ export default function BeadTool({ui}:{ui:Ui}) {
    setPrintError('');
  }
  const counts=grid?countBeads(grid.cells):[],state=busy?'working':error?'error':grid?'success':source?'partial':'empty';
- return <section className={`bead-tool capability${grid?' has-grid':''}`} aria-label={ui.toolName} data-tool="bead-pattern" data-capability="bead-pattern" data-operation="bead-pattern" data-tool-id="bead-pattern" data-state={state}><div className="bead-controls"><div className={`bead-file${drag?' is-dragover':''}`} onDragOver={e=>{e.preventDefault();setDrag(true)}} onDragLeave={()=>setDrag(false)} onDrop={e=>{e.preventDefault();setDrag(false);void load(e.dataTransfer.files[0])}}><label htmlFor="source" className="bead-pick">{name?ui.replaceImage:ui.pickImage}</label><input ref={input} id="source" data-tool-input="source" type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={e=>{void load(e.currentTarget.files?.[0])}}/><span>{name||ui.dropImage}</span><small>{ui.fileTypes}</small></div><div className="capability-actions"><button type="button" className="primary" data-tool-primary data-jtbd-action onClick={()=>void generate()}>{busy||(source?ui.start:ui.missingImage)}</button></div>{busy&&<div role="status" className="bead-progress">{queuedRun?ui.queuedRun:busy}<progress aria-label={busy}/></div>}{notice&&<p role="status" data-tool-notice>{notice}</p>}{error&&<p role="alert" data-tool-error data-tool-output>{error}</p>}<p className="bead-hint">{ui.localImage}</p><div className="bead-example"><button type="button" data-shipsite-example onClick={() => void load(async () => {
-     const response = await fetch('/examples/red-apple.jpg');
-     if (!response.ok) throw new Error('Example unavailable');
-     return new File([await response.blob()], 'Red Apple.jpg', { type: 'image/jpeg' });
-   })}><img src="/examples/red-apple.jpg" alt="红苹果示例照片" width="36" height="36" />加载示例</button><small data-shipsite-example-credit><a href="https://commons.wikimedia.org/wiki/File:Red_Apple.jpg">&quot;Red Apple&quot;</a> by Abhijit Tembhekar · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · 预览缩放，图纸像素化</small></div>{preview && <img className="bead-original" src={preview} alt="原图预览" />}
+ return <section className={`bead-tool capability${grid?' has-grid':''}`} aria-label={ui.toolName} data-tool="bead-pattern" data-capability="bead-pattern" data-operation="bead-pattern" data-tool-id="bead-pattern" data-state={state}><div className="bead-controls"><div className={`bead-file${drag?' is-dragover':''}`} onDragOver={e=>{e.preventDefault();setDrag(true)}} onDragLeave={()=>setDrag(false)} onDrop={e=>{e.preventDefault();setDrag(false);void load(e.dataTransfer.files[0])}}><label htmlFor="source" className="bead-pick">{name?ui.replaceImage:ui.pickImage}</label><input ref={input} id="source" data-tool-input="source" type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={e=>{void load(e.currentTarget.files?.[0])}}/><span>{name||ui.dropImage}</span><small>{ui.fileTypes}</small></div><div className="capability-actions"><button type="button" className="primary" data-tool-primary data-jtbd-action onClick={()=>void generate()}>{busy||(source?ui.start:ui.missingImage)}</button></div>{busy&&<div role="status" className="bead-progress">{queuedRun?ui.queuedRun:busy}<progress aria-label={busy}/></div>}{notice&&<p role="status" data-tool-notice>{notice}</p>}{error&&<p role="alert" data-tool-error data-tool-output>{error}</p>}<p className="bead-hint">{ui.localImage}</p><div className="bead-example"><button type="button" data-shipsite-example onClick={() => void load(exampleFile)}><img src="/examples/red-apple.jpg" alt="红苹果示例照片" width="36" height="36" />加载示例</button><small data-shipsite-example-credit><a href="https://commons.wikimedia.org/wiki/File:Red_Apple.jpg">&quot;Red Apple&quot;</a> by Abhijit Tembhekar · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · 预览缩放，图纸像素化</small></div>{preview && <img className="bead-original" src={preview} alt="原图预览" />}
 <div className="bead-core"><label>{ui.width}<input id="width" type="number" aria-invalid={(!Number.isInteger(Number(width))||Number(width)<1||Number(width)>240)||undefined} value={width} onChange={e=>setWidth(e.target.value)}/></label><label>{ui.palette}<select id="palette" value={palette} onChange={e=>setPalette(e.target.value as PaletteId)}>{[['mard-221-alfonse-doudou','MARD 221'],['coco-291','COCO 291'],['manman-278','漫漫 278'],['panpan-289','盼盼 289'],['mixiaowo-290','咪小窝 290']].map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label></div><details className="bead-options" data-more><summary>{ui.options}</summary><div className="bead-options-grid"><label>{ui.crop}<input id="crop" value={crop} placeholder={ui.cropExample} onChange={e=>setCrop(e.target.value)}/></label><button type="button" data-apply-crop onClick={()=>setCrop(crop.trim())}>{ui.applyCrop}</button><label>{ui.colorLimit}<input id="max-colors" type="number" value={limit} placeholder={ui.allColors} onChange={e=>setLimit(e.target.value)}/></label></div></details></div>{grid&&<div className="bead-result arrive" data-tool-result data-tool-output><div className="bead-result-head">
   <div>
     <h2>{ui.gridTitle}</h2>
