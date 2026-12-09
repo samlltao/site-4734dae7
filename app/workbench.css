@@ -232,6 +232,11 @@ main :is(p, li) a:not([class]), .text-action { text-decoration: underline; text-
   z-index: 1;
 }
 .home-shell .materials button { display: inline-flex; align-items: center; gap: 7px; }
+.materials button[data-color][aria-pressed="true"] {
+  background: var(--secondary);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
 .bead-swatch { inline-size: 15px; block-size: 15px; flex: 0 0 15px; border: 1px solid #697870; border-radius: 3px; }
 .bead-count { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
 .home-shell :is(.edit-row,.export-row,.export-menu,.materials) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
