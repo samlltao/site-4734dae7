@@ -3,11 +3,12 @@ import { usePathname } from 'next/navigation';
 import type { SiteConfig } from '../../lib/site-config';
 import { uiStringsFor } from '../../lib/ui-strings';
 
-type HeaderProps = { config: SiteConfig; currentPath?: string };
-export function SiteHeader({ config, currentPath }: HeaderProps) {
+type HeaderProps = { config: SiteConfig; currentPath?: string; hideToolAction?: boolean };
+export function SiteHeader({ config, currentPath, hideToolAction = false }: HeaderProps) {
   const routePath = usePathname();
   const pathname = currentPath ?? routePath ?? '/';
   const ui = uiStringsFor(config.language);
+  const showToolAction = pathname !== '/' && !hideToolAction;
   const links = config.nav.filter(link => link.href !== '/');
   const contact = (config.footerGroups ?? []).flatMap(group => group.links).find(link => link.href === '/contact/');
   if (contact && !links.some(link => link.href === contact.href)) links.push(contact);
@@ -17,8 +18,8 @@ export function SiteHeader({ config, currentPath }: HeaderProps) {
     <header className="site-header"><div className="site-container header-inner">
       <a className="brand" href="/" aria-current={pathname === '/' ? 'page' : undefined}>{config.brandLogo && <img width={32} height={32} src={config.brandLogo} alt="" />}<span>{config.brandName}</span></a>
       <nav className="main-nav" aria-label={ui.mainNavigation}>{navLinks}</nav>
-      {pathname !== '/' && <a className="header-action text-action" href="/">{ui.backToTool}</a>}
-      <details className="phone-menu"><summary>{ui.menu}</summary><nav aria-label={ui.mainNavigation}>{navLinks}{pathname !== '/' && <a href="/">{ui.backToTool}</a>}</nav></details>
+      {showToolAction && <a className="header-action text-action" href="/">{ui.backToTool}</a>}
+      <details className="phone-menu"><summary>{ui.menu}</summary><nav aria-label={ui.mainNavigation}>{navLinks}{showToolAction && <a href="/">{ui.backToTool}</a>}</nav></details>
     </div></header>
   </>;
 }

@@ -9,7 +9,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
   const freeCta = content.ctas.find(cta => cta.href === '/' && cta.action !== 'checkout');
 
   return <>
-    <SiteHeader config={config} currentPath={route.path} />
+    <SiteHeader config={config} currentPath={route.path} hideToolAction />
     <main className="site-container inner-page pricing-page" id="main">
       <header className="pricing-head">
         <h1>{content.h1}</h1>

@@ -108,6 +108,8 @@ figcaption { margin-block-start: 8px; color: var(--muted); }
 .page-actions { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-block-start: 24px; }
 
 /* The comparison, privacy index, support form and policies have their own page structures. */
+.pricing-page { --measure: 52em; }
+.pricing-page > .copy-section > p { max-inline-size: var(--measure); }
 .pricing-head, .reading-head { inline-size: min(100%, var(--measure)); margin-inline: auto; margin-block-end: var(--space-group); }
 .price-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .price-option { display: grid; align-content: start; justify-items: start; gap: 12px; padding: clamp(16px, 3vw, 32px); border-radius: var(--panel-radius); background: var(--surface); }
