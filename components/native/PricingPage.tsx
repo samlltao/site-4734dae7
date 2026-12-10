@@ -20,16 +20,20 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
         <p><Text value={plans.body} /></p>
         <div className="price-grid">
           {plans.items?.map((plan, index) => <article className="price-option" key={plan.title}>
+            {plan.status && <span className="availability">{plan.status}</span>}
             <h3>{plan.title}</h3>
-            {index > 0 && <span className="availability">{ui.salesPaused}</span>}
-            <p><Text value={plan.body} /></p>
-            {index === 0 && freeCta && <a className="button button-primary" href={freeCta.href}>{freeCta.label}</a>}
+            {plan.price && <p className="price-amount">{plan.price}{plan.priceLabel && <span>{plan.priceLabel}</span>}</p>}
+            <ul><li><Text value={plan.body} /></li></ul>
+            {index === 0 && freeCta && <a className="button primary" href={freeCta.href}>{freeCta.label}</a>}
           </article>)}
         </div>
       </section>}
       <div className="pricing-detail">
-        {content.sections.filter(section => section !== plans).map(section => <Section key={section.id} section={section} />)}
-        <Questions faq={content.faq} />
+        {content.sections.filter(section => section !== plans).map(section => section.id === 'faq' ? <section className="copy-section" id={section.id} key={section.id}>
+          <h2>{section.title}</h2>
+          <p><Text value={section.body} /></p>
+          <Questions faq={content.faq} />
+        </section> : <Section key={section.id} section={section} />)}
       </div>
       <a className="text-action" href="/refund/">{ui.refundPolicy}</a>
     </main>
