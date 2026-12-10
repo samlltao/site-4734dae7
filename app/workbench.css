@@ -115,9 +115,13 @@ figcaption { margin-block-start: 8px; color: var(--muted); }
 .price-option { display: grid; align-content: start; justify-items: start; gap: 12px; padding: clamp(16px, 3vw, 32px); border-radius: var(--panel-radius); background: var(--surface); }
 .price-option:nth-child(2) { background: var(--secondary); }
 .price-option h3 { font: 650 var(--size-section)/1.2 var(--body); }
-.price-option strong { font-variant-numeric: tabular-nums; }
+.price-option .price-amount { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.price-amount span { font-size: .875rem; font-weight: 600; }
+.price-option:first-child { border: 1px solid var(--accent); }
+.price-option .button { margin-block-start: 4px; }
+.pricing-page #faq h2 { margin-block-end: 12px; }
 .price-option ul { padding-inline-start: 1.2em; }
-.availability { font-weight: 600; }
+.availability { background: var(--quiet-fill); border-radius: var(--radius); padding: 4px 10px; font-size: .875rem; font-weight: 650; }
 .pricing-detail { margin-block-start: var(--space-section); }
 .table-frame { overflow-x: auto; max-width: 100%; border-radius: var(--radius); background: var(--surface); }
 .table-frame th { background: var(--quiet-fill); font-weight: 650; }
