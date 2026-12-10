@@ -29,13 +29,10 @@ export function trackEvent(name: string, props: SiteEventProps = {}): void {
       keepalive: true,
     }).catch(() => undefined);
   };
-  try {
-    if (typeof navigator.sendBeacon === 'function' && navigator.sendBeacon('/api/_site/events', body)) {
-      // queued by the browser
-    } else post();
-  } catch {
-    post();
-  }
+  // Use fetch for the site's own event endpoint: sendBeacon may be queued while
+  // the page is initiating a download, but its opaque delivery result cannot be
+  // observed or retried. keepalive lets the request finish across navigation.
+  post();
 
   try { if (typeof w.gtag === 'function') w.gtag('event', name, props); } catch { /* analytics blocked */ }
   try { if (typeof w.plausible === 'function') w.plausible(name, { props }); } catch { /* analytics blocked */ }
