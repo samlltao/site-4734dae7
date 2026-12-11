@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { countBeads, makeGrid, parseCrop, rgbColor, type Grid, type Bead } from '../../lib/beads/grid';
 import { decodeSource, ImageError, type DecodedSource } from '../../lib/beads/source';
-import { trackEvent } from '../../lib/events';
+import { track } from '../../lib/shipsite-events';
 import { palettes, type PaletteId } from '../../lib/beads/palettes';
 import { initialBoardInputs, nominalCalibration, compensate, planBoards, type Calibration, type BoardInputs } from '../../lib/beads/boards';
 import type { uiStringsFor } from '../../lib/ui-strings';
@@ -39,7 +39,8 @@ export default function BeadTool({ui}:{ui:Ui}) {
  const decodeOwner = useRef(0);
  const [preview, setPreview] = useState('');
  const [decoding, setDecoding] = useState(false);
- const pendingRun = useRef(false);
+ const pendingRun = useRef<'demo' | 'visitor' | null>(null);
+ const exporting = useRef(false);
  const [queuedRun, setQueuedRun] = useState(false);
  useEffect(() => () => { ++decodeOwner.current; ++op.current }, []);
  useEffect(() => () => { if (preview) URL.revokeObjectURL(preview) }, [preview]);
@@ -53,7 +54,7 @@ export default function BeadTool({ui}:{ui:Ui}) {
    if (!inputFile) return;
    const token = ++decodeOwner.current;
    ++op.current;
-   pendingRun.current = runOnLoad;
+   pendingRun.current = runOnLoad ? 'demo' : null;
    setQueuedRun(false);
    setDecoding(true);
    setSource(undefined); setPreview(''); setGrid(undefined); setHistory([]);
@@ -66,27 +67,29 @@ export default function BeadTool({ui}:{ui:Ui}) {
      if (decodeOwner.current !== token) return;
      setSource(decoded); setPreview(URL.createObjectURL(file)); setName(file.name);
    } catch (e) {
-     if (decodeOwner.current === token) { pendingRun.current = false; setQueuedRun(false); setError(e instanceof ImageError && e.reason === 'unsupported' ? ui.invalidFile : ui.unreadable) }
+     if (decodeOwner.current === token) { pendingRun.current = null; setQueuedRun(false); setError(e instanceof ImageError && e.reason === 'unsupported' ? ui.invalidFile : ui.unreadable) }
    } finally {
      if (decodeOwner.current === token) { setDecoding(false); setBusy('') }
    }
  }
- async function runWith(src: DecodedSource){
+ async function runWith(src: DecodedSource, measure = true){
    const w=val(width,0),max=limit.trim()?Number(limit):undefined,rect=parseCrop(crop,src.width,src.height);
    if(!Number.isInteger(w)||w<1||w>240){setError(ui.invalidWidth);return}
    if(max!==undefined&&(!Number.isInteger(max)||max<1||max>palettes[palette].length)){setError(ui.invalidLimit);return}
    if(!rect){setError(ui.invalidCrop);return}
    if(Math.round(w*rect[3]/rect[2])>480){setError(ui.gridTooTall);return}
    const token=++op.current;
-   setError('');setNotice('');setBusy(ui.sampling);trackEvent('task_start',{tool:'bead-pattern'});
+   const event = measure ? {tool:'bead-pattern', attempt_id:crypto.randomUUID()} : undefined;
+   setError('');setNotice('');setBusy(ui.sampling);
+   if(event)track('task_start',event);
    await new Promise(r=>setTimeout(r,24));
    if(op.current!==token)return;
-   try{const next=makeGrid(src.pixels,rect,w,palettes[palette],max);setGrid(next);setHistory([]);setSelected(undefined);setEditCode('');setBrush('');resetView();trackEvent('task_complete',{tool:'bead-pattern',cells:next.width*next.height,colours:countBeads(next.cells).length})}
+   try{const next=makeGrid(src.pixels,rect,w,palettes[palette],max);setGrid(next);setHistory([]);setSelected(undefined);setEditCode('');setBrush('');resetView();if(event)track('task_complete',event)}
    catch{setError(ui.processingFailed)}
    finally{setBusy('')}
  }
  async function generate(){
-   if(decoding){pendingRun.current=true;setQueuedRun(true);return}
+   if(decoding){pendingRun.current='visitor';setQueuedRun(true);return}
    if(busy){++op.current;setBusy('');return}
    const w=val(width,0),max=limit.trim()?Number(limit):undefined;
    if(!Number.isInteger(w)||w<1||w>240){setNotice('');setError(ui.invalidWidth);return}
@@ -96,34 +99,40 @@ export default function BeadTool({ui}:{ui:Ui}) {
  }
  useEffect(()=>{
    if(!pendingRun.current||decoding||!source)return;
-   pendingRun.current=false;
+   const measure = pendingRun.current === 'visitor';
+   pendingRun.current=null;
    setQueuedRun(false);
-   void runWith(source)
+   void runWith(source, measure)
  },[decoding,source]);
  function updateGrid(next:Grid){if(!grid)return;setHistory(h=>[...h,grid]);setGrid(next)}
  function editCell(i:number,b:Bead|null){if(!grid)return;const cells=grid.cells.slice();cells[i]=b;updateGrid({...grid,cells})}
  function chooseCode(code:string){const bead=palettes[palette].find(b=>b.code===code);if(selected!==undefined&&bead)editCell(selected,bead)}
  async function download(kind:'png'|'pdf'|'csv'|'calibration'){
+   if(exporting.current)return;
    const boardPlan=plan?.value;
    if(kind==='pdf' && !boardPlan)return setPrintError(nominal.error ?? plan?.error ?? '请先生成图纸，再下载分板 PDF。');
    if(kind==='calibration' && !effective)return setPrintError(nominal.error ?? '请核对标称跨距。');
    if(!grid && kind!=='calibration')return;
+   exporting.current=true;
    setPrintError('');
    setBusy(ui.downloadPreparing);
    try {
      const p=await import('../../lib/beads/print');
-     if(kind==='png' && grid)p.saveFile(await p.pngFile(grid),'bead-pattern.png');
-     if(kind==='csv' && grid){
+     let file: {blob: Blob; name: string};
+     if(kind==='png' && grid)file={blob:await p.pngFile(grid),name:'bead-pattern.png'};
+     else if(kind==='csv' && grid){
        const rows=['色号,数量',...countBeads(grid.cells).map(x=>`${x.bead.code},${x.count}`)];
-       p.saveFile(new Blob([rows.join('\n')],{type:'text/csv'}),'bead-materials.csv');
+       file={blob:new Blob([rows.join('\n')],{type:'text/csv'}),name:'bead-materials.csv'};
      }
-     if(kind==='pdf' && grid && boardPlan)p.saveFile(pdfBlob(await p.patternPdf(grid,boardPlan)),'bead-boards.pdf');
-     if(kind==='calibration' && effective)p.saveFile(pdfBlob(await p.calibrationPdf(effective)),'bead-calibration.pdf');
-     trackEvent('export',{tool:'bead-pattern',format:kind});
+     else if(kind==='pdf' && grid && boardPlan)file={blob:pdfBlob(await p.patternPdf(grid,boardPlan)),name:'bead-boards.pdf'};
+     else if(kind==='calibration' && effective)file={blob:pdfBlob(await p.calibrationPdf(effective)),name:'bead-calibration.pdf'};
+     else return;
+     p.saveFile(file.blob,file.name);
+     track('export',{tool:'bead-pattern',format:kind,attempt_id:crypto.randomUUID()});
    }catch{
      if(kind==='pdf'||kind==='calibration')setPrintError(ui.downloadFailed);
      else setError(ui.downloadFailed);
-   }finally{setBusy('')}
+   }finally{exporting.current=false;setBusy('')}
  }
  function applyCalibration(){
    if(!nominal.value)return setPrintError(nominal.error);
