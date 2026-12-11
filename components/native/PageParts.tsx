@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { PageContent, PageImage, PageSection, PageTable } from '../../lib/content';
 export function Text({value}: {value:string}) {
   return value.split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g).map((part,i) => {
@@ -13,8 +14,8 @@ export function Figure({image}:{image:PageImage}) {
 export function Table({table}:{table:PageTable}) {
   return <div className="table-frame"><table>{table.caption && <caption>{table.caption}</caption>}<thead><tr>{table.columns.map((c,i)=><th key={i} scope="col"><Text value={c}/></th>)}</tr></thead><tbody>{table.rows.map((r,i)=><tr key={i}>{r.cells.map((c,j)=>j===0?<th key={j} scope="row"><Text value={c}/></th>:<td key={j}><Text value={c}/></td>)}</tr>)}</tbody></table>{table.lastCheckedAt && <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt.slice(0,10)}</time>}</div>;
 }
-export function Section({section}:{section:PageSection}) {
-  return <section className="copy-section" id={section.id}><h2>{section.title}</h2>{section.body.split(/\n\s*\n/).map((p,i)=>p&&<p key={i}><Text value={p}/></p>)}{section.image&&<Figure image={section.image}/>} {section.steps&&<ol>{section.steps.map(s=><li key={s.title}><h3>{s.title}</h3><p><Text value={s.body}/></p>{s.image&&<Figure image={s.image}/>}</li>)}</ol>}{section.items?.map(s=><div key={s.title}><h3>{s.title}</h3><p><Text value={s.body}/></p></div>)}{section.table&&<Table table={section.table}/>}</section>;
+export function Section({section, afterBody}:{section:PageSection;afterBody?:ReactNode}) {
+  return <section className="copy-section" id={section.id}><h2>{section.title}</h2>{section.body.split(/\n\s*\n/).map((p,i)=>p&&<p key={i}><Text value={p}/></p>)}{afterBody}{section.image&&<Figure image={section.image}/>} {section.steps&&<ol>{section.steps.map(s=><li key={s.title}><h3>{s.title}</h3><p><Text value={s.body}/></p>{s.image&&<Figure image={s.image}/>}</li>)}</ol>}{section.items?.map(s=><div key={s.title}><h3>{s.title}</h3><p><Text value={s.body}/></p></div>)}{section.table&&<Table table={section.table}/>}</section>;
 }
 export function Questions({faq}:{faq?:PageContent['faq']}) {
   return faq?.length ? <div className="questions">{faq.map(({question,answer})=><details key={question}><summary>{question}</summary><p><Text value={answer}/></p></details>)}</div> : null;
