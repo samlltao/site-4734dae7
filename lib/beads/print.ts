@@ -96,14 +96,18 @@ export async function patternPdf(grid: Grid, {tiles, size, boardCols, boardRows}
 }
 
 export function saveFile(blob: Blob, name: string) {
+  if (!blob.size) throw new Error('Empty download');
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
   anchor.href = url;
   anchor.download = name;
   document.body.append(anchor);
-  anchor.click();
-  anchor.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 30_000);
+  try {
+    anchor.click();
+  } finally {
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30_000);
+  }
 }
 
 export async function pngFile(grid: Grid) {
