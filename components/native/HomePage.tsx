@@ -19,6 +19,7 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
         </div>
       </div>
       <div className="site-container home-copy">
+        <p><a className="text-action" href="/photo-to-perler-bead-pattern/">图片转图纸指南：从选图到备料和试印</a></p>
         <div className="home-notes">
           {content.hero && <Figure image={content.hero} />}
           <div>{content.sections.map(section => <Section key={section.id} section={section} />)}</div>
