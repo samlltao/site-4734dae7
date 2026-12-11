@@ -3,11 +3,11 @@ import { Actions, Section, Text } from './PageParts';
 import type { NativeRouteProps } from './registry';
 
 const patterns = [
-  { limit: 8, detail: '苹果外轮廓清楚，高光集中成较大的浅色块。', counts: 'H17：471、H2：321、H10：304' },
-  { limit: 16, detail: '保留相同的整体轮廓，果皮边缘与高光周围多了过渡色。', counts: 'H17：459、H2：321、G20：167' },
+  { limit: 8, detail: '苹果外轮廓清楚，高光集中成较大的浅色块。' },
+  { limit: 16, detail: '保留相同的整体轮廓，果皮边缘与高光周围多了过渡色。' },
 ];
 
-function ColorLimitComparison() {
+function ColorLimitComparison({ usageSummary }: { usageSummary?: string }) {
   return <div className="ss-stack">
     <figure>
       <img src="/examples/red-apple.jpg" alt="红苹果原图：白色背景，果皮上有浅色反光" width={2418} height={2192} loading="lazy" decoding="async" />
@@ -15,11 +15,12 @@ function ColorLimitComparison() {
     </figure>
     <p>两版均使用完整原图（不裁切）、48 × 44 格和 MARD 221 色卡。</p>
     <div className="ss-grid">
-      {patterns.map(({ limit, detail, counts }) => <figure key={limit}>
+      {patterns.map(({ limit, detail }) => <figure key={limit}>
         <img src={`/images/red-apple-limit-${limit}.png`} alt={`红苹果的 ${limit} 色网格图纸`} width={516} height={534} loading="lazy" decoding="async" />
-        <figcaption><strong>最多 {limit} 色 · 图纸实际 {limit} 色</strong><br />{detail}<br />共 2,112 颗；用量前三：{counts}。</figcaption>
+        <figcaption><strong>最多 {limit} 色 · 图纸实际 {limit} 色</strong><br />{detail}</figcaption>
       </figure>)}
     </div>
+    {usageSummary && <p>{usageSummary}</p>}
     <p>两张图纸均为原图的像素化改编示意。色数和用量由生成的网格统计，并非实体试印实测。</p>
   </div>;
 }
@@ -44,7 +45,7 @@ export default function PhotoGuidePage({ route, content, config }: NativeRoutePr
             ? <section key={section.id} id={section.id} className="copy-section">
                 <h2>{section.title}</h2>
                 <Text value={section.body} />
-                <ColorLimitComparison />
+                <ColorLimitComparison usageSummary={section.items?.[1]?.body} />
               </section>
             : <Section key={section.id} section={section} />)}
           <div className="page-actions">
