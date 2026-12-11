@@ -181,6 +181,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/photo-to-perler-bead-pattern/",
+      "contentKey": "photo-to-perler-bead-pattern",
+      "role": "guide",
+      "title": "如何用图片制作拼豆图纸：选图、配色与打印指南",
+      "description": "想把照片或插画变成能照着拼的纸样？从选取主体清晰的图片和裁切背景开始，按手头拼板设置网格，在保留细节与控制颜色数量之间取舍。生成后对照原图检查轮廓、杂点和颜色分布，再用色号与材料清单核对豆子颗数。正式打印前，先试印校准页，量一量横纵格距，并检查图例、板序和页面边缘是否完整。",
+      "index": true,
+      "navLabel": "图片转图纸指南",
+      "lastModified": "2026-12-11",
+      "canonical": "/photo-to-perler-bead-pattern/"
     }
   ],
   "nav": [
@@ -191,6 +202,10 @@
     {
       "label": "打印套件价格",
       "href": "/pricing/"
+    },
+    {
+      "label": "图片转图纸指南",
+      "href": "/photo-to-perler-bead-pattern/"
     }
   ],
   "navGroups": [],

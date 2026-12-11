@@ -36,6 +36,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
         </section> : <Section key={section.id} section={section} />)}
       </div>
       <a className="text-action" href="/refund/">{ui.refundPolicy}</a>
+      <p><a className="text-action" href="/photo-to-perler-bead-pattern/#review-print-and-split">图片转图纸指南：检查分板与打印顺序</a></p>
     </main>
     <SiteFooter config={config} />
   </>;
