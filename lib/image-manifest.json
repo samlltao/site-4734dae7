@@ -139,6 +139,38 @@
       }
     ]
   },
+  "/images/red-apple-limit-16.png": {
+    "width": 516,
+    "height": 534,
+    "variants": [
+      {
+        "src": "/images/derived/red-apple-limit-16.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/red-apple-limit-16.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/red-apple-limit-8.png": {
+    "width": 516,
+    "height": 534,
+    "variants": [
+      {
+        "src": "/images/derived/red-apple-limit-8.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/red-apple-limit-8.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/report-cell.png": {
     "width": 731,
     "height": 1300,
