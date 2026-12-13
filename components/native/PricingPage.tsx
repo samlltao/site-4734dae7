@@ -20,7 +20,6 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
         <p><Text value={plans.body} /></p>
         <div className="price-grid">
           {plans.items?.map((plan, index) => <article className="price-option" key={plan.title}>
-            {plan.status && <span className="availability">{plan.status}</span>}
             <h3>{plan.title}</h3>
             {plan.price && <p className="price-amount">{plan.price}{plan.priceLabel && <span>{plan.priceLabel}</span>}</p>}
             <ul><li><Text value={plan.body} /></li></ul>
