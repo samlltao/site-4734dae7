@@ -5,7 +5,7 @@
   "heroText": "选一张图片，直接开始免费拼豆图纸生成。无需登录，每次处理一件作品。",
   "ctas": [
     {
-      "label": "返回工作台",
+      "label": "选择图片",
       "href": "#workbench",
       "primary": true
     }
