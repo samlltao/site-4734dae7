@@ -5,7 +5,7 @@ import type { NativeRouteProps } from './registry';
 
 const patterns = [
   { limit: 8, detail: '苹果外轮廓清楚，高光集中在较大的浅色块里。备料种类较少：H17 471 颗、H2 321 颗、H10 304 颗用得最多。' },
-  { limit: 16, detail: '整体轮廓相同，边缘和高光周围多了过渡色。备料种类较多：H17 459 颗、H2 321 颗、G20 167 颗用得最多。' },
+  { limit: 16, detail: '整体轮廓相同，边缘和高光周围多了过渡色；适合在试印时重点核对细小边界是否连续。' },
 ];
 
 function ColorLimitComparison() {
