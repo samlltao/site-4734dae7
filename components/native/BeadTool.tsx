@@ -148,11 +148,14 @@ export default function BeadTool({ui}:{ui:Ui}) {
     <h2>{ui.gridTitle}</h2>
     <p>{words(ui.dims,{width:grid.width,height:grid.height})} · {words(ui.quantity,{total:grid.cells.filter(Boolean).length})}</p>
   </div>
-  <div className="bead-view-controls">
-    <label>网格缩放（%） <input id="zoom" type="number" min="50" max="300" step="25" value={zoom}
-      onChange={e=>setZoom(e.target.value)} onBlur={()=>setZoom(String(zoomPercent))}/></label>
-    {zoomPercent!==100&&<button type="button" onClick={resetView}>查看全图</button>}
-  </div>
+  <details className="bead-options bead-view-options" data-more>
+    <summary>图纸视图选项</summary>
+    <div className="bead-view-controls">
+      <label>网格缩放（%） <input id="zoom" type="number" min="50" max="300" step="25" value={zoom}
+        onChange={e=>setZoom(e.target.value)} onBlur={()=>setZoom(String(zoomPercent))}/></label>
+      {zoomPercent!==100&&<button type="button" onClick={resetView}>查看全图</button>}
+    </div>
+  </details>
 </div>
 <div ref={plot} className="bead-plot" tabIndex={0} role="region" aria-label="图纸滚动区">
   <div className={`bead-cells${zoomPercent>100?' show-grid':''}`} role="group" aria-label={ui.gridAria}
