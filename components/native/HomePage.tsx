@@ -24,6 +24,10 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
           <h2>{example.title}</h2>
           <div className="ss-grid">
             {content.gallery?.map(image => <Figure key={image.src} image={image} />)}
+            <Figure image={{src:'/images/crop-margins.png',alt:'修整图片边缘与裁切范围'}} />
+            <Figure image={{src:'/images/bead-groups.png',alt:'按颜色分组的拼豆图案'}} />
+            <Figure image={{src:'/images/cross-axis.png',alt:'横纵轴校准示意'}} />
+            <Figure image={{src:'/images/board-registration.png',alt:'拼豆板定位与拼接示意'}} />
           </div>
           <p><Text value={example.body} /></p>
         </section>}
