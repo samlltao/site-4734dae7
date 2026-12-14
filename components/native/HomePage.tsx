@@ -27,14 +27,14 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
           </div>
           <p><Text value={example.body} /></p>
         </section>}
-        {content.sections.filter(section => section !== example && section.id !== 'full-guide').map(section => section.steps ? <section className="copy-section" id={section.id} key={section.id}>
-          <h2>{section.title}</h2>
-          <p><Text value={section.body} /></p>
-          <details>
-            <summary>查看细节</summary>
-            {section.steps.map(step => <div key={step.title}><h3>{step.title}</h3><p><Text value={step.body} /></p></div>)}
-          </details>
-        </section> : <Section key={section.id} section={section} />)}
+        <section className="copy-section" id="getting-started">
+          <h2>从选图到打印，三步核对</h2>
+          <ol>
+            <li>选择图片并生成网格，先确认主体轮廓和拼板可用针位是否合适。</li>
+            <li>对照手头的 MARD 或其他色卡，按色号核实材料清单中的各色数量。</li>
+            <li>下载校准页和基础分板图试印后，分别测量横向与纵向尺寸，再开始拼制。</li>
+          </ol>
+        </section>
         <section className="copy-section">
           <h2>开工前常见问题</h2>
           <Questions faq={content.faq} />
