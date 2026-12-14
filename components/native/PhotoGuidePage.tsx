@@ -21,7 +21,7 @@ function ColorLimitComparison() {
     <p>两张图纸均为原图的像素化改编示意。色数和用量由生成的网格统计，并非实体试印实测。</p>
     <figure>
       <img src="/examples/red-apple.jpg" alt="红苹果原图：白色背景，果皮上有浅色反光" width={2418} height={2192} loading="lazy" decoding="async" />
-      <figcaption>原图：《Red Apple》，Abhijit Tembhekar，<a href="https://commons.wikimedia.org/wiki/File:Red_Apple.jpg">Wikimedia Commons 原图</a>，<a href="https://creativecommons.org/licenses/by/2.0/">署名许可 CC BY 2.0</a>。</figcaption>
+      <figcaption>原图：《Red Apple》，Abhijit Tembhekar，<a href="https://commons.wikimedia.org/wiki/File:Red_Apple.jpg">Wikimedia Commons 原图</a>，<a href="https://creativecommons.org/licenses/by/2.0/">知识共享署名 2.0 许可</a>。</figcaption>
     </figure>
   </div>;
 }
