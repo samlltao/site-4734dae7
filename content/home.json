@@ -28,13 +28,17 @@
     {
       "id": "apple-example",
       "title": "红苹果：从原图到拼豆图纸",
-      "body": "原图采用 [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) 许可；图纸由原图像素化生成。"
+      "body": "原图采用 [知识共享署名 2.0 许可](https://creativecommons.org/licenses/by/2.0/) 许可；图纸由原图像素化生成。"
     },
     {
       "id": "input-and-edit",
-      "title": "输入与编辑",
-      "body": "在线拼豆图纸生成前，先数清拼板可用针位；免费拼豆图纸生成也应先按手头拼板的实际可用针位确定图案格数。",
+      "title": "先看轮廓",
+      "body": "选主体清楚的图片，预览时确认没有裁掉轮廓。按手头拼板可用的针位决定网格大小。",
       "steps": [
+        {
+          "title": "预览与裁切",
+          "body": "用原图预览确认主体没有被裁掉。裁切时把图案四周需要保留的留白也算进去。"
+        },
         {
           "title": "从主体开始",
           "body": "想做一只宠物时，先看缩成格子后耳尖和尾巴还认不认得出来。合照里的小脸、毛发和文字容易挤在同一格；如果图案只占画面一角，先缩小取图范围，而不是把背景也做成豆子。"
@@ -47,13 +51,23 @@
           "title": "逐格编辑边缘",
           "body": "从决定形状的地方开始修，比如眼睛和嘴角之间的空隙。把孤零零的背景杂点留空。若一格的变化让左右轮廓不对称，回到原图看看那是主体边缘还是阴影。"
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/crop-margins.png",
+        "alt": "桌面上的照片裁切与留白示意",
+        "credit": "George Milton via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/crop-person-choosing-photo-of-cactus-at-table-7014429/"
+      }
     },
     {
       "id": "palette-and-count",
-      "title": "按色号核对材料",
-      "body": "材料清单按色号统计各色数量。备料时将清单数量逐项对照色号，屏幕色彩与实物可能有差异，必要时用实物豆确认。",
+      "title": "按色号备料",
+      "body": "选对应的色卡，按材料清单核对改色后的用量。备料前用实物核对色差。",
       "steps": [
+        {
+          "title": "对照实物",
+          "body": "选手头豆子对应的色卡。屏幕颜色与实物可能有色差，买豆前先拿实物色卡或豆子核对。"
+        },
         {
           "title": "先看标签",
           "body": "先确认豆子包装上的系列，再按色号找豆子。品牌名只用于标明色卡，本站与所列品牌无隶属关系。MARD 色号见[公开色卡数据](https://github.com/HansBug/pindou-color-data/tree/main/mard-221-alfonse-doudou)（2026 年 11 月 29 日查阅）。"
@@ -66,13 +80,23 @@
           "title": "先留出交界处用豆",
           "body": "把用在轮廓或两色交界上的豆子先挑出来。手上某个色号不够时，先用实物豆并排看看替代色会不会和旁边混在一起，再确定是否换色。核对完可导出图案图片。"
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/bead-groups.png",
+        "alt": "按组整理彩色拼豆的备料示意",
+        "credit": "Lisett Kruusimäe via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/person-placing-beads-on-string-18609437/"
+      }
     },
     {
       "id": "calibrate-and-print",
-      "title": "校准与打印",
-      "body": "试印后分别测量纸样的横向和纵向尺寸，并与实体板对应方向核对；发现偏差时按对应方向调整后再打印。",
+      "title": "试印后再分板",
+      "body": "按实际大小打印校准页，核对横、纵跨距后再印带板号的分板图。",
       "steps": [
+        {
+          "title": "认识格距",
+          "body": "格距是相邻针位中心之间的距离。先用校准页对纸面和实物，合上了再印带板号的分板图。"
+        },
         {
           "title": "量实物板的横纵距离",
           "body": "横向和纵向分别量针位中心之间的距离，再除以相邻针位的间隔数。比如第 1 到第 21 个针位之间有 20 个间隔，量得 100 毫米，格距就是 100 ÷ 20＝5 毫米。"
@@ -89,7 +113,13 @@
           "title": "摆好相邻板再开拼",
           "body": "先依板号把纸页摆到各自的位置，检查跨板的线条能不能接上。若只有接缝对不上，先检查相邻纸页的顺序和方向，再考虑是否需要重印。"
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/cross-axis.png",
+        "alt": "沿横纵方向测量板面尺寸的示意",
+        "credit": "Los Muertos Crew via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/woman-measuring-with-yellow-pencil-on-board-8447773/"
+      }
     },
     {
       "id": "export",

@@ -26,7 +26,13 @@
           "title": "隐私请求",
           "body": "如要查询或删除信息，请按[图片与隐私说明](/privacy/)准备留言。"
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/report-cell.png",
+        "alt": "说明图纸问题时的手势示意",
+        "credit": "cottonbro CG studio via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/an-animation-of-a-hand-in-black-background-8834238/"
+      }
     },
     {
       "id": "support-scope",
