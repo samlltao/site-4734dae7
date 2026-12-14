@@ -7,7 +7,7 @@ import "@fontsource/noto-sans-sc/400.css";
 import "@fontsource/noto-sans-sc/700.css";
 import "@fontsource/zcool-xiaowei/400.css";
 import "./globals.css";
-import { SiteEvents } from "../components/site/SiteEvents";
+import { SiteEvents } from "../components/SiteEvents";
 
 export const metadata = {
   title: "Shipsite Generated Site",

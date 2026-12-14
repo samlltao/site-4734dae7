@@ -19,6 +19,30 @@ export function httpsRedirectStatus(method) { return method === 'GET' || method 
 export function permanentRedirectStatus(status) { return status === 307 ? 308 : status; }
 export function cacheControlFor(pathname, status) { return (status === 200 || status === 304) && (pathname.startsWith('/_next/static/') || pathname.startsWith('/__shipsite/static/')) ? 'public, max-age=31536000, immutable' : null; }
 
+async function retainedStyle(request, response, env, ctx) {
+  const url = new URL(request.url);
+  if (env.SHIPSITE_ENVIRONMENT !== 'production' || request.method !== 'GET' || url.href.includes('?') ||
+      request.headers.has('Authorization') || request.headers.has('Range') ||
+      !/^\/(?:_next\/static\/(?:chunks|css)|__shipsite\/static)\/(?:recipe\.)?[a-z0-9_-]{8,}\.css$/i.test(url.pathname)) return response;
+  try {
+    if (url.origin !== new URL(env.NEXT_PUBLIC_SITE_URL).origin) return response;
+    const cache = globalThis.caches?.default;
+    if (!cache) return response;
+    if (response.status === 404) {
+      const old = await cache.match(url.href);
+      if (old?.status === 200 && old.headers.get('X-Shipsite-Style') === '1' && /^text\/css\b/i.test(old.headers.get('Content-Type'))) return old;
+    }
+    if (ctx?.waitUntil && response.status === 200 && /^text\/css\b/i.test(response.headers.get('Content-Type')) &&
+        !response.headers.has('Set-Cookie') && !/private|no-store/i.test(response.headers.get('Cache-Control'))) {
+      const copy = new Response(response.clone().body, { headers: {
+        'Content-Type': 'text/css; charset=utf-8', 'Cache-Control': 'public, max-age=2592000, immutable', 'X-Shipsite-Style': '1',
+      } });
+      ctx.waitUntil(cache.put(url.href, copy).catch(() => {}));
+    }
+  } catch { /* Cache availability never blocks asset delivery. */ }
+  return response;
+}
+
 const eventNamePattern = /^[a-z][a-z0-9_]{1,39}$/;
 const eventHits = new Map();
 function visitorKey(request) {
@@ -82,13 +106,13 @@ async function api(request, env, url) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const secure = httpsRedirectFor(request.url);
     if (secure) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secure } });
     const url = new URL(request.url);
     let response;
     if (url.pathname.startsWith('/api/')) response = await api(request, env, url);
-    else response = await env.ASSETS.fetch(request);
+    else response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cache = cacheControlFor(url.pathname, response.status); if (cache) headers.set('Cache-Control', cache);
     if (!headers.has('Content-Type')) headers.set('Content-Type', 'text/plain; charset=utf-8');
