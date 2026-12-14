@@ -111,6 +111,7 @@ figcaption { margin-block-start: 8px; color: var(--muted); }
 .pricing-page { --measure: 52em; }
 .pricing-page > .copy-section > p { max-inline-size: var(--measure); }
 .pricing-head, .reading-head { inline-size: min(100%, var(--measure)); margin-inline: auto; margin-block-end: var(--space-group); }
+
 .price-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .price-option { display: grid; align-content: start; justify-items: start; gap: 12px; padding: clamp(16px, 3vw, 32px); border-radius: var(--panel-radius); background: var(--surface); }
 .price-option:nth-child(2) { background: var(--secondary); }
@@ -132,16 +133,12 @@ figcaption { margin-block-start: 8px; color: var(--muted); }
 .policy-index ol, .policy-index ul { padding-inline-start: 1.2em; }
 .policy-index a { display: inline-flex; align-items: center; min-block-size: 28px; }
 .policy-sections { max-inline-size: none; }
-.refund-clauses { max-inline-size: none; }
-.contact-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: start; }
 .contact-information > :is(p, section) { margin-block-start: 16px; }
 .contact-form { display: grid; gap: 16px; background: var(--surface); padding: clamp(16px, 3vw, 32px); border-radius: var(--panel-radius); }
 .contact-form label { font-weight: 600; }
 .form-status { color: var(--accent); font-size: var(--size-small); }
 .form-status:empty { margin-block-start: -16px; }
 .terms-clauses .copy-section { padding-block: 8px; }
-.refund-head { display: grid; gap: 12px; justify-items: start; border-radius: var(--panel-radius); background: var(--secondary); padding: clamp(20px, 4vw, 48px); }
-.refund-clauses { max-inline-size: none; margin-block-start: var(--space-group); margin-inline: auto; }
 
 @media (max-width: 720px) {
   .header-inner { min-block-size: 56px; gap: 12px; }
@@ -157,8 +154,7 @@ figcaption { margin-block-start: 8px; color: var(--muted); }
   .tool-stage { padding-block: 20px 24px; }
   .home-intro { margin-block-end: 16px; }
   .home-copy, .inner-page { padding-block-start: 32px; }
-  .policy-grid, .contact-layout, .price-grid { grid-template-columns: minmax(0, 1fr); }
-  .contact-form { grid-row: 2; }
+  .policy-grid, .price-grid { grid-template-columns: minmax(0, 1fr); }
   .table-frame td, .table-frame th { padding: 8px; font-size: var(--size-small); }
 }
 @media (prefers-reduced-motion: reduce) {
