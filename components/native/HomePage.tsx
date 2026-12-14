@@ -28,11 +28,8 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
           <p><Text value={example.body} /></p>
         </section>}
         {content.sections
-          .filter(section => ['input-and-edit', 'palette-and-count', 'calibrate-and-print'].includes(section.id))
-          .map(section => <section className="copy-section" id={section.id} key={section.id}>
-            <h2>{section.title}</h2>
-            <p><Text value={section.body} /></p>
-          </section>)}
+          .filter(section => section !== example)
+          .map(section => <Section key={section.id} section={section} />)}
         <section className="copy-section">
           <h2>开工前常见问题</h2>
           <Questions faq={content.faq} />
