@@ -28,12 +28,8 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
           <p><Text value={example.body} /></p>
         </section>}
         {content.sections
-          .filter(section => section !== example)
+          .filter(section => section !== example && ['export', 'full-guide'].includes(section.id))
           .map(section => <Section key={section.id} section={section} />)}
-        <section className="copy-section">
-          <h2>开工前常见问题</h2>
-          <Questions faq={content.faq} />
-        </section>
         <Actions ctas={content.ctas} />
       </div>
     </main>
