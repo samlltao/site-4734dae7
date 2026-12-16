@@ -28,7 +28,7 @@
     {
       "id": "apple-example",
       "title": "红苹果：从原图到拼豆图纸",
-      "body": "原图采用 [知识共享署名 2.0 许可](https://creativecommons.org/licenses/by/2.0/) 许可；图纸由原图像素化生成。"
+      "body": "原图采用 [知识共享署名 2.0 许可](https://creativecommons.org/licenses/by/2.0/) 许可；图纸由原图像素化生成。在工作台选择 MARD 221 色卡生成图纸，导出材料清单，按当前图纸的色号和颗数核对清单后备料；更换色卡后重新生成并导出，以新清单为准。"
     },
     {
       "id": "input-and-edit",
